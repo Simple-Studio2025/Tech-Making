@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Silicon Architect: Era 1950–3000</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; background-color: #060a13; color: #e8f0fe; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; }
+  #deviceLauncher { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: #060a13; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .launcher-box { width: 100%; max-width: 740px; background-color: #0d1526; border: 2px solid #263a63; border-radius: 16px; padding: 20px 16px; text-align: center; }
+  .launcher-badge { display: inline-block; background-color: #00f0ff; color: #04070e; font-weight: 900; font-size: 11px; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .launcher-title { font-size: 22px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+  .launcher-sub { font-size: 12.5px; color: #93a8cf; margin-bottom: 16px; line-height: 1.4; }
+  .launcher-grid { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .device-choice-card { flex: 1 1 280px; background-color: #121e36; border: 2px solid #2e4675; border-radius: 14px; padding: 16px; text-align: left; cursor: pointer; color: #ffffff; display: block; }
+  .device-choice-card.legacy-card { border-color: #f59e0b; }
+  .device-choice-card.modern-card { border-color: #00ff88; }
+  .device-choice-card:active { background-color: #1c2e52; }
+  .choice-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; font-family: Menlo, Monaco, Consolas, monospace; }
+  .legacy-card .choice-tag { background-color: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .modern-card .choice-tag { background-color: rgba(0, 255, 136, 0.18); color: #34d399; }
+  .choice-name { font-size: 19px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+  .choice-desc { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 12px; }
+  .choice-cta { display: block; width: 100%; text-align: center; padding: 11px 12px; border-radius: 9px; font-weight: 800; font-size: 13px; }
+  .legacy-card .choice-cta { background-color: #f59e0b; color: #090d16; }
+  .modern-card .choice-cta { background-color: #00ff88; color: #06110c; }
+  .launcher-hint { margin-top: 12px; font-size: 11px; color: #7c93bd; }
+  #app { display: none; flex-direction: column; width: 100%; height: 100%; }
+  #app.ready { display: flex; }
+  header { height: 54px; min-height: 54px; background-color: #090f1d; border-bottom: 1px solid #223254; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; gap: 5px; overflow-x: auto; -webkit-overflow-scrolling: touch; z-index: 30; }
+  .brand { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+  .brand-badge { background-color: #00f0ff; color: #04070e; padding: 3px 6px; border-radius: 6px; font-size: 10px; font-weight: 900; }
+  .mode-switch { display: inline-flex; background-color: #060912; border: 1px solid #223254; border-radius: 8px; padding: 2px; gap: 2px; }
+  .mode-btn { background: transparent; border: none; color: #8ea3cc; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .mode-btn.active { background-color: rgba(0, 240, 255, 0.18); color: #00f0ff; }
+  .sim-controls { display: flex; align-items: center; gap: 4px; }
+  .icon-btn { background-color: #121c31; border: 1px solid #263a63; color: #e8f0fe; padding: 6px 8px; min-height: 31px; border-radius: 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .icon-btn:active { background-color: #1e2e4f; }
+  .icon-btn.active { border-color: #00ff88; color: #00ff88; background-color: rgba(0, 255, 136, 0.14); }
+  .icon-btn.cyan { border-color: #00f0ff; color: #00f0ff; }
+  .icon-btn.amber { border-color: #ffb800; color: #ffb800; }
+  .icon-btn.green { border-color: #00ff88; color: #00ff88; }
+  .icon-btn.purple { border-color: #a855f7; color: #d8b4fe; }
+  .icon-btn.danger { border-color: #ff3b6b; color: #fda4af; }
+  .era-pill { display: inline-flex; align-items: center; gap: 6px; background-color: rgba(255, 184, 0, 0.14); border: 1px solid #ffb800; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .era-year { color: #ffb800; font-family: Menlo, Monaco, Consolas, monospace; font-weight: 900; }
+  .xp-val { color: #00ff88; font-family: Menlo, Monaco, Consolas, monospace; }
+  .cash-val { color: #fde047; font-family: Menlo, Monaco, Consolas, monospace; }
+  #workspace { flex: 1; display: flex; width: 100%; height: calc(100% - 54px); overflow: hidden; position: relative; }
+  #palette { width: 245px; min-width: 185px; max-width: 34%; background-color: #0c1322; border-right: 1px solid #223254; display: flex; flex-direction: column; overflow: hidden; z-index: 20; }
+  .palette-tabs { display: flex; flex-wrap: wrap; gap: 3px; padding: 5px; border-bottom: 1px solid #223254; background-color: #080e1a; }
+  .tab-btn { flex: 1 0 30%; background-color: #121c31; border: 1px solid transparent; color: #8ea3cc; padding: 6px 3px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; text-align: center; white-space: nowrap; }
+  .tab-btn.active { background-color: rgba(0, 240, 255, 0.16); border-color: #00f0ff; color: #00f0ff; }
+  .palette-search { padding: 6px 8px; border-bottom: 1px solid #223254; }
+  .palette-search input { width: 100%; background-color: #060a13; border: 1px solid #263a63; color: #e8f0fe; padding: 6px 8px; border-radius: 7px; font-size: 11px; outline: none; }
+  .component-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px; }
+  .comp-card { width: 100%; background-color: #121c31; border: 1px solid #263a63; border-radius: 9px; padding: 8px; margin-bottom: 6px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left; color: #e8f0fe; }
+  .comp-card.locked { opacity: 0.5; border-style: dashed; }
+  .comp-info { flex: 1; min-width: 0; }
+  .comp-title { font-size: 11.5px; font-weight: 700; color: #ffffff; }
+  .comp-desc { font-size: 10px; color: #8ea3cc; line-height: 1.25; margin-top: 2px; }
+  .comp-badge { font-size: 9px; font-family: Menlo, Monaco, Consolas, monospace; font-weight: 800; padding: 2px 5px; border-radius: 5px; background-color: rgba(0, 240, 255, 0.12); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.35); display: block; margin-bottom: 2px; text-align: center; }
+  .comp-badge.bus { color: #ffb800; border-color: rgba(255, 184, 0, 0.45); }
+  #stage-wrap { flex: 1; position: relative; height: 100%; background-color: #070d1a; overflow: hidden; }
+  #simCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #missionHud { position: absolute; top: 8px; left: 10px; right: 10px; background-color: #0c1322; border: 1px solid #3a568f; border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 15; }
+  .mission-text { flex: 1; min-width: 0; }
+  .mission-badge { font-size: 9.5px; font-weight: 800; font-family: Menlo, Monaco, Consolas, monospace; color: #ffb800; }
+  .mission-title { font-size: 12.5px; font-weight: 800; color: #ffffff; }
+  .mission-goal { font-size: 10.5px; color: #cbd5e1; margin-top: 2px; }
+  .mission-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+  #canvasToolbar { position: absolute; bottom: 10px; left: 10px; background-color: #0c1322; border: 1px solid #263a63; border-radius: 9px; padding: 5px 8px; display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #8ea3cc; z-index: 15; }
+  .color-dot { width: 15px; height: 15px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; display: inline-block; }
+  .color-dot.active { border-color: #ffffff; }
+  #rightDrawer { width: 280px; max-width: 36%; background-color: #0c1322; border-left: 1px solid #223254; display: flex; flex-direction: column; overflow: hidden; z-index: 20; }
+  #workspace.hide-right #rightDrawer { display: none; }
+  .drawer-tabs { display: flex; gap: 3px; padding: 5px; background-color: #080e1a; border-bottom: 1px solid #223254; }
+  .dtab { flex: 1; background-color: #121c31; border: 1px solid transparent; color: #8ea3cc; padding: 6px 3px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; text-align: center; }
+  .dtab.active { background-color: rgba(0, 240, 255, 0.16); border-color: #00f0ff; color: #00f0ff; }
+  .drawer-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px; }
+  .chapter-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+  .chap-pill { width: 34px; background-color: #121c31; border: 1px solid #263a63; color: #8ea3cc; padding: 6px 0; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; text-align: center; }
+  .chap-pill.done { border-color: #00ff88; color: #00ff88; }
+  .chap-pill.active { background-color: rgba(0, 240, 255, 0.2); border-color: #00f0ff; color: #ffffff; }
+  .lesson-box { background-color: #121c31; border: 1px solid #263a63; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .lesson-box h3 { font-size: 12.5px; color: #00f0ff; margin-bottom: 6px; }
+  .lesson-box p { font-size: 11.5px; color: #cbd5e1; line-height: 1.45; margin-bottom: 6px; }
+  .analogy-card { background-color: rgba(0, 240, 255, 0.08); border-left: 3px solid #00f0ff; padding: 7px 9px; border-radius: 6px; font-size: 11px; color: #e2e8f0; line-height: 1.4; margin-bottom: 6px; }
+  .truth-table { width: 100%; border-collapse: collapse; font-family: Menlo, Monaco, Consolas, monospace; font-size: 10.5px; text-align: center; margin-bottom: 8px; }
+  .truth-table th, .truth-table td { border: 1px solid #263a63; padding: 4px; }
+  .truth-table th { background-color: #080e1a; color: #00f0ff; }
+  .pass-row { background-color: rgba(0, 255, 136, 0.15); color: #00ff88; }
+  .fail-row { background-color: rgba(255, 59, 107, 0.16); color: #ff3b6b; }
+  .modal-backdrop { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(3, 6, 14, 0.9); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 100; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background-color: #0c1322; border: 1px solid #3a568f; border-radius: 14px; width: 100%; max-width: 820px; max-height: 90%; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-head { padding: 11px 14px; border-bottom: 1px solid #223254; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13.5px; color: #ffffff; background-color: #090f1d; }
+  .modal-body { flex: 1; padding: 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; font-size: 12px; color: #cbd5e1; }
+  .modal-foot { padding: 10px 14px; border-top: 1px solid #223254; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; background-color: #090f1d; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 10px; font-weight: 700; color: #00f0ff; text-transform: uppercase; margin-bottom: 4px; }
+  .text-input, .code-area { background-color: #060a13; border: 1px solid #3a568f; color: #ffffff; padding: 8px 9px; border-radius: 7px; font-size: 12px; width: 100%; outline: none; }
+  .code-area { font-family: Menlo, Monaco, Consolas, monospace; min-height: 130px; }
+  .era-card { background-color: #121c31; border: 1px solid #263a63; border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .era-card.unlocked { border-color: #00ff88; }
+  .slot-card { background-color: #080e1b; border: 1px solid #223254; border-radius: 9px; padding: 7px 9px; margin-bottom: 6px; }
+  .slot-header { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 800; color: #00f0ff; text-transform: uppercase; margin-bottom: 4px; }
+  #siliconAiPanel { position: fixed; top: 60px; right: 10px; width: 330px; max-width: calc(100% - 20px); height: calc(100% - 72px); background-color: #0b1120; border: 1px solid #00f0ff; border-radius: 14px; display: none; flex-direction: column; z-index: 150; overflow: hidden; }
+  #siliconAiPanel.open { display: flex; }
+  .ai-head { padding: 10px 12px; background-color: #101a30; border-bottom: 1px solid #3a568f; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 12.5px; color: #ffffff; }
+  .ai-quick-bar { padding: 7px 8px; background-color: #080d19; border-bottom: 1px solid #223254; display: flex; flex-wrap: wrap; gap: 4px; }
+  .ai-chip { background-color: #121c31; border: 1px solid #3a568f; color: #00f0ff; padding: 5px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; cursor: pointer; }
+  .ai-chat-feed { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px; }
+  .ai-msg { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; line-height: 1.42; margin-bottom: 8px; }
+  .ai-msg.bot { background-color: #131e36; border: 1px solid #3a568f; color: #e2e8f0; }
+  .ai-msg.user { background-color: rgba(0, 240, 255, 0.16); border: 1px solid #00f0ff; color: #ffffff; }
+  .ai-input-row { padding: 8px; background-color: #080d19; border-top: 1px solid #223254; display: flex; gap: 6px; }
+  #toast-container { position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%); z-index: 200; pointer-events: none; max-width: 92%; }
+  .toast-msg { background-color: #0c1322; border: 1px solid #00f0ff; color: #ffffff; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-top: 5px; text-align: center; }
+  body.legacy-edition .icon-btn { padding: 8px 10px; min-height: 36px; font-size: 11.5px; }
+  body.legacy-edition .comp-card { padding: 10px; }
+  body.legacy-edition .tab-btn { padding: 8px 4px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div id="deviceLauncher">
+  <div class="launcher-box">
+    <div class="launcher-badge">SILICON ARCHITECT • ERA 1950–3000</div>
+    <h1 class="launcher-title">What Device Are You Running On?</h1>
+    <p class="launcher-sub" id="detectedHint">Choose Legacy Device for older tablets, phones, and legacy browsers, or New Device for modern phones, tablets, and desktops.</p>
+    <div class="launcher-grid">
+      <button type="button" class="device-choice-card legacy-card" onclick="launchGameEdition('legacy')">
+        <span class="choice-tag">OLDER HARDWARE • LEGACY BROWSERS</span>
+        <div class="choice-name">Legacy Device</div>
+        <div class="choice-desc">Optimized lightweight rendering, larger touch targets, tap-to-wire and drag support, and maximum compatibility for older hardware and legacy browsers.</div>
+        <span class="choice-cta">Open Legacy Device Mode</span>
+      </button>
+      <button type="button" class="device-choice-card modern-card" onclick="launchGameEdition('modern')">
+        <span class="choice-tag">MODERN HARDWARE • FULL STUDIO</span>
+        <div class="choice-name">New Device</div>
+        <div class="choice-desc">Full high-DPI graphics, complete multi-era hardware lab, device assembly studio, storefront, AI co-pilot, and advanced simulation features.</div>
+        <span class="choice-cta">Open New Device Mode</span>
+      </button>
+    </div>
+    <div class="launcher-hint">You can switch between Legacy Device and New Device anytime from the top bar.</div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="brand"><span class="brand-badge">SILICON</span><span>Silicon Architect</span></div>
+    <button type="button" class="icon-btn amber" id="btnSwitchEdition" onclick="reopenDeviceLauncher()">Device: Legacy</button>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btnModeCampaign" onclick="setGameMode('campaign')">Academy</button>
+      <button type="button" class="mode-btn" id="btnModeSandbox" onclick="setGameMode('sandbox')">Sandbox</button>
+    </div>
+    <div class="sim-controls">
+      <button type="button" class="icon-btn active" id="btnPlayPause" onclick="toggleSimRunning()">Pause</button>
+      <button type="button" class="icon-btn" onclick="stepSingleTick()">Step</button>
+      <button type="button" class="icon-btn" id="btnSpeed" onclick="cycleSimSpeed()">1x</button>
+      <button type="button" class="icon-btn" onclick="undoAction()">Undo</button>
+      <button type="button" class="icon-btn" onclick="redoAction()">Redo</button>
+      <button type="button" class="icon-btn" id="btnSound" onclick="toggleSound()">Sound: ON</button>
+      <button type="button" class="icon-btn amber" onclick="openInnovationLabModal()">Part Lab</button>
+      <button type="button" class="icon-btn green" onclick="openDeviceStudioModal()">Build Device</button>
+      <button type="button" class="icon-btn purple" onclick="openMuseumModal()">Store (<span id="deviceCountBadge">0</span>)</button>
+      <button type="button" class="icon-btn cyan" onclick="openTemplatesModal()">Demos</button>
+      <button type="button" class="icon-btn" onclick="exportEncryptedSaveFile()">Save .savefile</button>
+      <button type="button" class="icon-btn" onclick="triggerImportSaveFile()">Load</button>
+      <button type="button" class="icon-btn cyan" onclick="toggleSiliconAI()">AI</button>
+      <button type="button" class="icon-btn" onclick="toggleRightDrawer()">Guide</button>
+    </div>
+    <div class="era-pill" onclick="openTimelineModal()" title="Research Eras 1950 to 3000">
+      <span class="era-year" id="eraYearLabel">1950</span>
+      <span class="xp-val" id="xpLabel">0 XP</span>
+      <span class="cash-val" id="cashLabel">$5,000</span>
+    </div>
+  </header>
+
+  <input type="file" id="saveFileInput" accept=".savefile" style="display:none" onchange="handleSaveFileUpload(event)" />
+
+  <div id="workspace">
+    <aside id="palette">
+      <div class="palette-tabs" id="paletteTabs">
+        <button type="button" class="tab-btn active" data-cat="io" onclick="selectCategory('io')">I/O</button>
+        <button type="button" class="tab-btn" data-cat="gates" onclick="selectCategory('gates')">Gates</button>
+        <button type="button" class="tab-btn" data-cat="alu" onclick="selectCategory('alu')">ALU</button>
+        <button type="button" class="tab-btn" data-cat="mem" onclick="selectCategory('mem')">RAM/SSD</button>
+        <button type="button" class="tab-btn" data-cat="arch" onclick="selectCategory('arch')">CPU/AI</button>
+        <button type="button" class="tab-btn" data-cat="gpu" onclick="selectCategory('gpu')">GPU</button>
+        <button type="button" class="tab-btn" data-cat="sensors" onclick="selectCategory('sensors')">Camera</button>
+        <button type="button" class="tab-btn" data-cat="chassis" onclick="selectCategory('chassis')">Power</button>
+        <button type="button" class="tab-btn" data-cat="photonics" onclick="selectCategory('photonics')">Laser</button>
+        <button type="button" class="tab-btn" data-cat="quantum" onclick="selectCategory('quantum')">Quantum</button>
+        <button type="button" class="tab-btn" data-cat="net" onclick="selectCategory('net')">3000</button>
+        <button type="button" class="tab-btn" data-cat="custom" onclick="selectCategory('custom')">My Parts</button>
+      </div>
+      <div class="palette-search"><input type="text" id="compSearch" placeholder="Search parts..." oninput="renderPalette()" /></div>
+      <div class="component-list" id="componentList"></div>
+    </aside>
+
+    <main id="stage-wrap">
+      <div id="missionHud">
+        <div class="mission-text">
+          <div class="mission-badge" id="missionBadge">CH 1 • 1950</div>
+          <div class="mission-title" id="missionTitle">Electromagnetic Relays &amp; NAND</div>
+          <div class="mission-goal" id="missionGoal">Wire two Toggle Switches into a NAND Gate, then connect NAND OUT to an LED.</div>
+        </div>
+        <div class="mission-actions" id="missionActions"></div>
+      </div>
+      <canvas id="simCanvas"></canvas>
+      <div id="canvasToolbar">
+        <span>Wire:</span>
+        <span class="color-dot active" style="background:#00f0ff;" onclick="setWireColor('#00f0ff', this)"></span>
+        <span class="color-dot" style="background:#00ff88;" onclick="setWireColor('#00ff88', this)"></span>
+        <span class="color-dot" style="background:#ffb800;" onclick="setWireColor('#ffb800', this)"></span>
+        <span class="color-dot" style="background:#ff3b6b;" onclick="setWireColor('#ff3b6b', this)"></span>
+        <button type="button" class="icon-btn" onclick="zoomCanvas(1.15)">+</button>
+        <span id="zoomLabel">100%</span>
+        <button type="button" class="icon-btn" onclick="zoomCanvas(0.87)">-</button>
+        <button type="button" class="icon-btn" onclick="resetView()">Reset</button>
+        <span id="tickCounter">Cycle: 0</span>
+      </div>
+    </main>
+
+    <aside id="rightDrawer">
+      <div class="drawer-tabs">
+        <button type="button" class="dtab active" id="dtabLesson" onclick="switchDrawerTab('lesson')">Guide</button>
+        <button type="button" class="dtab" id="dtabVerify" onclick="switchDrawerTab('verify')">Table</button>
+        <button type="button" class="dtab" id="dtabInspect" onclick="switchDrawerTab('inspect')">Inspect</button>
+        <button type="button" class="dtab" id="dtabSave" onclick="switchDrawerTab('save')">.savefile</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<div id="siliconAiPanel">
+  <div class="ai-head">
+    <span>Silicon AI Co-Pilot</span>
+    <button type="button" class="icon-btn" onclick="toggleSiliconAI()">X</button>
+  </div>
+  <div class="ai-quick-bar">
+    <button type="button" class="ai-chip" onclick="aiAutoSolveCurrentLevel()">Auto-Solve</button>
+    <button type="button" class="ai-chip" onclick="aiInspectCurrentCircuit()">Diagnose</button>
+    <button type="button" class="ai-chip" onclick="aiAdviseDevicePricing()">Price Audit</button>
+    <button type="button" class="ai-chip" onclick="aiBuildCircuitPreset('half_adder')">Half Adder</button>
+    <button type="button" class="ai-chip" onclick="aiBuildCircuitPreset('full_adder')">Full Adder</button>
+    <button type="button" class="ai-chip" onclick="aiBuildCircuitPreset('alu8_demo')">8-Bit ALU</button>
+    <button type="button" class="ai-chip" onclick="aiBuildCircuitPreset('counter4')">4-Bit Counter</button>
+    <button type="button" class="ai-chip" onclick="aiBuildCircuitPreset('gpu_mini')">Mini GPU</button>
+  </div>
+  <div class="ai-chat-feed" id="aiChatFeed"></div>
+  <div class="ai-input-row">
+    <input type="text" id="aiUserInput" class="text-input" placeholder="Ask about CPU, ALU, RAM, GPU, or pricing..." onkeydown="if(event.keyCode===13) sendAiUserMessage();" />
+    <button type="button" class="icon-btn cyan" onclick="sendAiUserMessage()">Send</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="modalTitle">Modal</span>
+      <button type="button" class="icon-btn" onclick="closeModal()">X</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script>
+var chosenEdition = 'modern';
+var appInitialized = false;
+
+(function safeDeviceHint() {
+  try {
+    var ua = navigator.userAgent || '';
+    var hintEl = document.getElementById('detectedHint');
+    if (!hintEl) return;
+    var iosMatch = ua.match(/OS (\d+)[_.](\d+)/i);
+    if (iosMatch && parseInt(iosMatch[1], 10) < 14) {
+      hintEl.textContent = 'Older tablet or legacy browser detected — Tap "Legacy Device" for lightweight rendering, large touch targets, and smooth performance.';
+    } else if (/Mobile|Android|iPhone|iPad/i.test(ua)) {
+      hintEl.textContent = 'Touch device detected — Tap "New Device" for full studio features or "Legacy Device" for lightweight performance and battery savings.';
+    }
+  } catch (e) {}
+})();
+
+function reopenDeviceLauncher() {
+  try {
+    var launcher = document.getElementById('deviceLauncher');
+    if (launcher) launcher.style.display = 'flex';
+  } catch (e) {}
+}
+
+function launchGameEdition(edition) {
+  try {
+    chosenEdition = edition === 'legacy' ? 'legacy' : 'modern';
+    document.body.className = chosenEdition === 'legacy' ? 'legacy-edition' : '';
+    var switchBtn = document.getElementById('btnSwitchEdition');
+    if (switchBtn) {
+      switchBtn.textContent = chosenEdition === 'legacy' ? 'Mode: Legacy' : 'Mode: New Device';
+      switchBtn.className = chosenEdition === 'legacy' ? 'icon-btn amber' : 'icon-btn green';
+    }
+    var launcher = document.getElementById('deviceLauncher');
+    if (launcher) launcher.style.display = 'none';
+    var appEl = document.getElementById('app');
+    if (appEl) appEl.className = 'ready';
+    if (!appInitialized) {
+      appInitialized = true;
+      initSimulatorEngine();
+    } else {
+      resizeCanvas();
+      showToast('Switched to ' + (chosenEdition === 'legacy' ? 'Legacy Device' : 'New Device') + ' Mode');
+    }
+  } catch (e) {
+    showToast('Error launching mode: ' + (e && e.message ? e.message : e));
+  }
+}
+
+var ERAS = [
+  { year: 1950, name: 'Electromechanical Relay Age', process: '10mm Relay', clockLabel: '10 Hz', xpCost: 0, mult: 1.0, desc: 'Relays & universal NAND logic.' },
+  { year: 1962, name: 'Transistor & TTL Logic Era', process: '25um Bipolar', clockLabel: '1 MHz', xpCost: 200, mult: 1.5, desc: 'NPN/PNP transistors, adders & flip-flops.' },
+  { year: 1971, name: 'First Microprocessors (8-Bit)', process: '10um NMOS', clockLabel: '740 kHz', xpCost: 500, mult: 2.2, desc: '8-bit ALU, buses, RAM sticks, ROM & hex displays.' },
+  { year: 1985, name: 'Workstations & Home Computers', process: '1.2um CMOS', clockLabel: '16 MHz', xpCost: 950, mult: 3.2, desc: 'CPU cores, ASCII terminals & chiptune audio.' },
+  { year: 1998, name: '3D GPUs & Digital Cameras', process: '250nm CMOS', clockLabel: '450 MHz', xpCost: 1550, mult: 4.8, desc: 'Pixel shaders, CMOS sensors, power & cooling.' },
+  { year: 2012, name: 'Smartphones & OLED Displays', process: '22nm Tri-Gate', clockLabel: '2.8 GHz', xpCost: 2300, mult: 7.0, desc: '16x16 OLED screens, touch digitizers & SSD storage.' },
+  { year: 2026, name: 'AI Neural NPUs & High-Speed Links', process: '2nm GAA', clockLabel: '6.2 GHz', xpCost: 3200, mult: 11.0, desc: 'Tensor cores, FPU units & wireless modems.' },
+  { year: 2050, name: 'Optical Photonic Computing', process: '0.2nm Photonic', clockLabel: '1.2 THz', xpCost: 4400, mult: 18.0, desc: 'Laser emitters & photonic ALUs.' },
+  { year: 2150, name: 'Quantum Qubit Processors', process: 'Topological Qubit', clockLabel: '2048 Qubits', xpCost: 6000, mult: 30.0, desc: 'Dilution fridges & quantum qubit gates.' },
+  { year: 3000, name: 'Year 3000 Omega Singularity', process: 'Planck Lattice', clockLabel: 'Omega Hz', xpCost: 8500, mult: 120.0, desc: 'Year 3000 Omega compute cores.' }
+];
+
+var SaveCrypto = (function () {
+  var ALPHABET = 'qW9eR2tY7uI4oP8aS1dF6gH3jK0lZ5xCvBnMqWrTyUpAsDfGhJkLzXcVbNm_-~!';
+  var PEPPER = 'SILICON_ARCHITECT_1950_3000_TAMPER_SHIELD_2026';
+  function mul32(a, b) {
+    var ah = (a >>> 16) & 0xffff, al = a & 0xffff, bh = (b >>> 16) & 0xffff, bl = b & 0xffff;
+    return ((al * bl) + (((ah * bl + al * bh) << 16) >>> 0)) >>> 0;
+  }
+  function fnv1a(str, seed) {
+    var h = (seed === undefined ? 2166136261 : seed) >>> 0;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = mul32(h, 16777619); }
+    var hex = h.toString(16);
+    while (hex.length < 8) hex = '0' + hex;
+    return hex;
+  }
+  function randChars(n) {
+    var pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*+-=?/~';
+    var out = '';
+    for (var i = 0; i < n; i++) out += pool.charAt(Math.floor(Math.random() * pool.length));
+    return out;
+  }
+  function encodeBytes(bytes) {
+    var out = '', i = 0;
+    while (i < bytes.length) {
+      var b1 = bytes[i++] || 0;
+      var has2 = i < bytes.length;
+      var b2 = has2 ? bytes[i++] : 0;
+      var has3 = i < bytes.length;
+      var b3 = has3 ? bytes[i++] : 0;
+      var t = (b1 << 16) | (b2 << 8) | b3;
+      out += ALPHABET.charAt((t >> 18) & 63);
+      out += ALPHABET.charAt((t >> 12) & 63);
+      out += has2 ? ALPHABET.charAt((t >> 6) & 63) : '.';
+      out += has3 ? ALPHABET.charAt(t & 63) : '.';
+    }
+    return out;
+  }
+  function decodeBytes(str) {
+    var clean = str.replace(/[^qW9eR2tY7uI4oP8aS1dF6gH3jK0lZ5xCvBnMqWrTyUpAsDfGhJkLzXcVbNm_\-~!.]/g, '');
+    var out = [];
+    for (var i = 0; i < clean.length; i += 4) {
+      var c1 = ALPHABET.indexOf(clean.charAt(i));
+      var c2 = ALPHABET.indexOf(clean.charAt(i + 1));
+      var c3 = clean.charAt(i + 2) === '.' ? 0 : ALPHABET.indexOf(clean.charAt(i + 2));
+      var c4 = clean.charAt(i + 3) === '.' ? 0 : ALPHABET.indexOf(clean.charAt(i + 3));
+      if (c1 < 0 || c2 < 0 || c3 < 0 || c4 < 0) throw new Error('Corrupt symbol');
+      var t = (c1 << 18) | (c2 << 12) | (c3 << 6) | c4;
+      out.push((t >> 16) & 255);
+      if (clean.charAt(i + 2) !== '.') out.push((t >> 8) & 255);
+      if (clean.charAt(i + 3) !== '.') out.push(t & 255);
+    }
+    return out;
+  }
+  function xorBytes(bytes, salt) {
+    var key = PEPPER + ':' + salt;
+    var state = parseInt(fnv1a(key, 0x811c9dc5), 16) >>> 0;
+    var out = [];
+    for (var i = 0; i < bytes.length; i++) {
+      state = (mul32(state, 1664525) + 1013904223) >>> 0;
+      var kb = ((state >>> 24) ^ (state >>> 16) ^ key.charCodeAt(i % key.length)) & 255;
+      out.push(bytes[i] ^ kb);
+    }
+    return out;
+  }
+  function packSaveFile(obj) {
+    var salt = randChars(24);
+    var json = JSON.stringify(obj);
+    var sig1 = fnv1a(json + '|' + salt + '|' + PEPPER, 0x811c9dc5);
+    var sig2 = fnv1a(salt + '|' + json.length + '|' + PEPPER, 0x9e3779b9);
+    var env = JSON.stringify({ v: 2, s: salt, h1: sig1, h2: sig2, d: json, pad: randChars(40) });
+    var rawBytes = [];
+    for (var i = 0; i < env.length; i++) rawBytes.push(env.charCodeAt(i) & 255);
+    var encoded = encodeBytes(xorBytes(rawBytes, salt));
+    var chunks = encoded.match(/.{1,70}/g) || [];
+    var lines = ['::SA_SAVEFILE_V2::[SIG:' + sig1 + sig2 + ']::[SALT:' + salt + ']::', '# NOISE_A=' + randChars(64)];
+    for (var c = 0; c < chunks.length; c++) lines.push(((c % 9) + 1) + '$' + chunks[c] + '#' + randChars(6));
+    lines.push('# NOISE_B=' + randChars(64));
+    lines.push('::END_SA_SAVEFILE::' + fnv1a(encoded + sig1, 0x12345678) + '::');
+    return lines.join('\n');
+  }
+  function unpackSaveFile(text) {
+    if (!text || typeof text !== 'string') throw new Error('Empty file');
+    var lines = text.replace(/\r\n/g, '\n').replace(/^\s+|\s+$/g, '').split('\n');
+    var header = lines[0] || '';
+    var footer = lines[lines.length - 1] || '';
+    var sigM = header.match(/\[SIG:([0-9a-f]{16})\]/);
+    var saltM = header.match(/\[SALT:([^\]]+)\]/);
+    if (!sigM || !saltM) throw new Error('Bad header');
+    var expectedSig = sigM[1], salt = saltM[1];
+    var bodyLines = lines.slice(2, lines.length - 2);
+    var encoded = '';
+    for (var i = 0; i < bodyLines.length; i++) {
+      var m = bodyLines[i].match(/^\d\$([^#]+)#.{6}$/);
+      if (!m) throw new Error('Bad frame');
+      encoded += m[1];
+    }
+    var footSig = fnv1a(encoded + expectedSig.slice(0, 8), 0x12345678);
+    if (footer.indexOf('::END_SA_SAVEFILE::' + footSig + '::') === -1) throw new Error('Bad footer');
+    var dec = xorBytes(decodeBytes(encoded), salt);
+    var envStr = '';
+    for (var j = 0; j < dec.length; j++) envStr += String.fromCharCode(dec[j]);
+    var env = JSON.parse(envStr);
+    if (env.v !== 2 || env.s !== salt) throw new Error('Salt mismatch');
+    var c1 = fnv1a(env.d + '|' + salt + '|' + PEPPER, 0x811c9dc5);
+    var c2 = fnv1a(salt + '|' + env.d.length + '|' + PEPPER, 0x9e3779b9);
+    if (c1 + c2 !== expectedSig || env.h1 !== c1 || env.h2 !== c2) throw new Error('Tampered');
+    return JSON.parse(env.d);
+  }
+  return { packSaveFile: packSaveFile, unpackSaveFile: unpackSaveFile };
+})();
+
+var SoundFX = (function () {
+  var ctx = null, enabled = true;
+  function getCtx() {
+    try {
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!ctx && Ctor) ctx = new Ctor();
+      if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') ctx.resume();
+    } catch (e) {}
+    return ctx;
+  }
+  function tone(freq, type, dur, vol, slide) {
+    if (!enabled) return;
+    try {
+      var c = getCtx(); if (!c) return;
+      var osc = c.createOscillator(), g = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, c.currentTime);
+      if (slide) osc.frequency.exponentialRampToValueAtTime(slide, c.currentTime + dur);
+      g.gain.setValueAtTime(vol || 0.08, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+      osc.connect(g); g.connect(c.destination); osc.start(0); osc.stop(c.currentTime + dur);
+    } catch (e) {}
+  }
+  return {
+    toggle: function () { enabled = !enabled; return enabled; },
+    click: function (on) { tone(on ? 720 : 450, 'triangle', 0.05, 0.09); },
+    relay: function () { tone(210, 'square', 0.03, 0.05, 140); },
+    wire: function () { tone(540, 'sine', 0.06, 0.08, 860); },
+    place: function () { tone(380, 'triangle', 0.06, 0.09, 560); },
+    del: function () { tone(300, 'sawtooth', 0.07, 0.08, 130); },
+    victory: function () { tone(523.25, 'triangle', 0.14, 0.1); setTimeout(function () { tone(783.99, 'triangle', 0.2, 0.1); }, 95); }
+  };
+})();
+
+var COMPONENT_DEFS = {
+  SWITCH: { type: 'SWITCH', name: 'Toggle Switch', cat: 'io', bits: 1, era: 1950, desc: 'Tap to toggle between 0 and 1.', inputs: [], outputs: [{ name: 'OUT', bits: 1 }], w: 96, h: 62, color: '#0ea5e9', initState: function () { return { val: 0 }; }, evalFn: function (n) { return [n.state.val]; } },
+  BUTTON: { type: 'BUTTON', name: 'Push Button', cat: 'io', bits: 1, era: 1950, desc: 'Sends a momentary 1 pulse when tapped.', inputs: [], outputs: [{ name: 'OUT', bits: 1 }], w: 96, h: 62, color: '#f59e0b', initState: function () { return { val: 0, timer: 0 }; }, evalFn: function (n) { if (n.state.timer > 0) { n.state.timer--; if (n.state.timer === 0) n.state.val = 0; } return [n.state.val]; } },
+  CLOCK: { type: 'CLOCK', name: 'System Clock', cat: 'io', bits: 1, era: 1950, desc: 'Pulses 0/1 to drive CPUs, registers & GPUs.', inputs: [], outputs: [{ name: 'CLK', bits: 1 }], w: 112, h: 66, color: '#a855f7', initState: function () { return { val: 0, period: 8, counter: 0 }; }, evalFn: function (n) { n.state.counter++; if (n.state.counter >= n.state.period) { n.state.counter = 0; n.state.val = n.state.val ? 0 : 1; } return [n.state.val]; } },
+  BYTE_INPUT: { type: 'BYTE_INPUT', name: '8-Bit Bus Dial', cat: 'io', bits: 8, era: 1971, desc: 'Tap to set an 8-bit number (0-255).', inputs: [], outputs: [{ name: 'BUS', bits: 8 }], w: 120, h: 72, color: '#ffb800', initState: function () { return { val: 0 }; }, evalFn: function (n) { return [n.state.val & 0xFF]; } },
+  LED: { type: 'LED', name: 'Glowing LED', cat: 'io', bits: 1, era: 1950, desc: 'Lights up when input is 1.', inputs: [{ name: 'IN', bits: 1 }], outputs: [], w: 84, h: 62, color: '#00ff88', evalFn: function () { return []; } },
+  BYTE_MONITOR: { type: 'BYTE_MONITOR', name: '8-Bit Bus Monitor', cat: 'io', bits: 8, era: 1971, desc: 'Shows 8-bit bus value in Decimal & Hex.', inputs: [{ name: 'BUS', bits: 8 }], outputs: [], w: 132, h: 78, color: '#06b6d4', evalFn: function () { return []; } },
+  ASCII_TERM: { type: 'ASCII_TERM', name: 'ASCII Terminal', cat: 'io', bits: 8, era: 1985, desc: 'Prints ASCII chars when WR=1.', inputs: [{ name: 'CHAR', bits: 8 }, { name: 'WR', bits: 1 }], outputs: [], w: 160, h: 96, color: '#00ff88', initState: function () { return { text: 'READY>', lastWr: 0 }; }, evalFn: function (n, ins) { if (ins[1] && !n.state.lastWr) { var ch = (ins[0] || 0) & 0x7F; if (ch >= 32) n.state.text = (n.state.text + String.fromCharCode(ch)).slice(-20); } n.state.lastWr = ins[1]; return []; } },
+  RELAY: { type: 'RELAY', name: 'Electro-Relay', cat: 'gates', bits: 1, era: 1950, desc: '1950 relay switch: COIL=1 passes IN to OUT.', inputs: [{ name: 'IN', bits: 1 }, { name: 'COIL', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 116, h: 74, color: '#f97316', initState: function () { return { closed: 0 }; }, evalFn: function (n, ins) { var c = ins[1] ? 1 : 0; if (c !== n.state.closed) { n.state.closed = c; SoundFX.relay(); } return [c ? (ins[0] ? 1 : 0) : 0]; } },
+  TRANSISTOR: { type: 'TRANSISTOR', name: 'NPN Transistor', cat: 'gates', bits: 1, era: 1962, desc: 'Solid-state switch: BASE=1 connects COL to EMIT.', inputs: [{ name: 'COL', bits: 1 }, { name: 'BASE', bits: 1 }], outputs: [{ name: 'EMIT', bits: 1 }], w: 120, h: 74, color: '#38bdf8', evalFn: function (n, ins) { return [(ins[0] && ins[1]) ? 1 : 0]; } },
+  NAND: { type: 'NAND', name: 'NAND Gate', cat: 'gates', bits: 1, era: 1950, desc: 'Universal gate: outputs 0 only when A=1 and B=1.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 104, h: 70, color: '#00f0ff', evalFn: function (n, ins) { return [!(ins[0] && ins[1]) ? 1 : 0]; } },
+  NOT: { type: 'NOT', name: 'NOT Inverter', cat: 'gates', bits: 1, era: 1950, desc: 'Flips 0 to 1 and 1 to 0.', inputs: [{ name: 'IN', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 94, h: 58, color: '#38bdf8', evalFn: function (n, ins) { return [ins[0] ? 0 : 1]; } },
+  AND: { type: 'AND', name: 'AND Gate', cat: 'gates', bits: 1, era: 1950, desc: 'Outputs 1 only when A=1 and B=1.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 104, h: 70, color: '#10b981', evalFn: function (n, ins) { return [(ins[0] && ins[1]) ? 1 : 0]; } },
+  OR: { type: 'OR', name: 'OR Gate', cat: 'gates', bits: 1, era: 1950, desc: 'Outputs 1 when A=1 or B=1.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 104, h: 70, color: '#8b5cf6', evalFn: function (n, ins) { return [(ins[0] || ins[1]) ? 1 : 0]; } },
+  XOR: { type: 'XOR', name: 'XOR Gate', cat: 'gates', bits: 1, era: 1950, desc: 'Outputs 1 when A and B differ.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 104, h: 70, color: '#ec4899', evalFn: function (n, ins) { return [((ins[0] ? 1 : 0) ^ (ins[1] ? 1 : 0)) ? 1 : 0]; } },
+  NOR: { type: 'NOR', name: 'NOR Gate', cat: 'gates', bits: 1, era: 1950, desc: 'Outputs 1 only when both A=0 and B=0.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 104, h: 70, color: '#6366f1', evalFn: function (n, ins) { return [!(ins[0] || ins[1]) ? 1 : 0]; } },
+  XNOR: { type: 'XNOR', name: 'XNOR Gate', cat: 'gates', bits: 1, era: 1962, desc: 'Outputs 1 when A and B are equal.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }], outputs: [{ name: 'OUT', bits: 1 }], w: 104, h: 70, color: '#14b8a6', evalFn: function (n, ins) { return [((ins[0] ? 1 : 0) === (ins[1] ? 1 : 0)) ? 1 : 0]; } },
+  HALF_ADDER: { type: 'HALF_ADDER', name: 'Half Adder', cat: 'alu', bits: 1, era: 1950, desc: 'Adds 1-bit A + B into SUM and CRY.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }], outputs: [{ name: 'SUM', bits: 1 }, { name: 'CRY', bits: 1 }], w: 118, h: 76, color: '#06b6d4', evalFn: function (n, ins) { var a = ins[0] ? 1 : 0, b = ins[1] ? 1 : 0; return [a ^ b, a & b]; } },
+  FULL_ADDER: { type: 'FULL_ADDER', name: 'Full Adder', cat: 'alu', bits: 1, era: 1962, desc: 'Adds A + B + CIN into SUM and COUT.', inputs: [{ name: 'A', bits: 1 }, { name: 'B', bits: 1 }, { name: 'CIN', bits: 1 }], outputs: [{ name: 'SUM', bits: 1 }, { name: 'COUT', bits: 1 }], w: 122, h: 90, color: '#0ea5e9', evalFn: function (n, ins) { var s = (ins[0] ? 1 : 0) + (ins[1] ? 1 : 0) + (ins[2] ? 1 : 0); return [s & 1, (s >> 1) & 1]; } },
+  ALU8: { type: 'ALU8', name: '8-Bit ALU', cat: 'alu', bits: 8, era: 1971, desc: 'OP: 0=ADD, 1=SUB, 2=AND, 3=OR, 4=XOR, 5=MUL.', inputs: [{ name: 'A', bits: 8 }, { name: 'B', bits: 8 }, { name: 'OP', bits: 8 }], outputs: [{ name: 'OUT', bits: 8 }, { name: 'ZERO', bits: 1 }], w: 144, h: 100, color: '#f59e0b', evalFn: function (n, ins) { var a = ins[0] & 0xFF, b = ins[1] & 0xFF, op = ins[2] % 6, r = 0; if (op === 0) r = (a + b) & 0xFF; else if (op === 1) r = (a - b) & 0xFF; else if (op === 2) r = a & b; else if (op === 3) r = a | b; else if (op === 4) r = a ^ b; else r = (a * b) & 0xFF; return [r, r === 0 ? 1 : 0]; } },
+  BUS_SPLIT: { type: 'BUS_SPLIT', name: 'Bus Splitter', cat: 'alu', bits: 8, era: 1971, desc: 'Splits an 8-bit bus into 8 1-bit wires.', inputs: [{ name: 'BUS', bits: 8 }], outputs: [{ name: 'B0', bits: 1 }, { name: 'B1', bits: 1 }, { name: 'B2', bits: 1 }, { name: 'B3', bits: 1 }, { name: 'B4', bits: 1 }, { name: 'B5', bits: 1 }, { name: 'B6', bits: 1 }, { name: 'B7', bits: 1 }], w: 118, h: 162, color: '#8b5cf6', evalFn: function (n, ins) { var v = ins[0] & 0xFF; return [(v >> 0) & 1, (v >> 1) & 1, (v >> 2) & 1, (v >> 3) & 1, (v >> 4) & 1, (v >> 5) & 1, (v >> 6) & 1, (v >> 7) & 1]; } },
+  BUS_COMBINE: { type: 'BUS_COMBINE', name: 'Bus Combiner', cat: 'alu', bits: 8, era: 1971, desc: 'Combines 8 1-bit wires into an 8-bit bus.', inputs: [{ name: 'B0', bits: 1 }, { name: 'B1', bits: 1 }, { name: 'B2', bits: 1 }, { name: 'B3', bits: 1 }, { name: 'B4', bits: 1 }, { name: 'B5', bits: 1 }, { name: 'B6', bits: 1 }, { name: 'B7', bits: 1 }], outputs: [{ name: 'BUS', bits: 8 }], w: 118, h: 162, color: '#eab308', evalFn: function (n, ins) { var v = 0; for (var i = 0; i < 8; i++) if (ins[i]) v |= (1 << i); return [v & 0xFF]; } },
+  SR_LATCH: { type: 'SR_LATCH', name: 'SR Latch', cat: 'mem', bits: 1, era: 1950, desc: '1-bit latch: SET=1 stores 1, RST=1 clears 0.', inputs: [{ name: 'SET', bits: 1 }, { name: 'RST', bits: 1 }], outputs: [{ name: 'Q', bits: 1 }], w: 114, h: 74, color: '#ec4899', initState: function () { return { q: 0 }; }, evalFn: function (n, ins) { if (ins[1]) n.state.q = 0; else if (ins[0]) n.state.q = 1; return [n.state.q]; } },
+  DFF: { type: 'DFF', name: 'D Flip-Flop', cat: 'mem', bits: 1, era: 1962, desc: 'Captures DATA on rising CLK edge.', inputs: [{ name: 'DATA', bits: 1 }, { name: 'CLK', bits: 1 }], outputs: [{ name: 'Q', bits: 1 }], w: 114, h: 74, color: '#f43f5e', initState: function () { return { q: 0, lastClk: 0 }; }, evalFn: function (n, ins) { var c = ins[1] ? 1 : 0; if (c && !n.state.lastClk) n.state.q = ins[0] ? 1 : 0; n.state.lastClk = c; return [n.state.q]; } },
+  REG8: { type: 'REG8', name: '8-Bit Register', cat: 'mem', bits: 8, era: 1971, desc: 'Stores 8 bits when LOAD=1 on CLK edge.', inputs: [{ name: 'IN', bits: 8 }, { name: 'LOAD', bits: 1 }, { name: 'CLK', bits: 1 }], outputs: [{ name: 'OUT', bits: 8 }], w: 134, h: 92, color: '#e11d48', initState: function () { return { val: 0, lastClk: 0 }; }, evalFn: function (n, ins) { var c = ins[2] ? 1 : 0; if (c && !n.state.lastClk && ins[1]) n.state.val = ins[0] & 0xFF; n.state.lastClk = c; return [n.state.val]; } },
+  PC8: { type: 'PC8', name: 'Program Counter', cat: 'mem', bits: 8, era: 1971, desc: 'Counts program addresses on CLK.', inputs: [{ name: 'RST', bits: 1 }, { name: 'CLK', bits: 1 }], outputs: [{ name: 'PC', bits: 8 }], w: 130, h: 80, color: '#8b5cf6', initState: function () { return { pc: 0, lastClk: 0 }; }, evalFn: function (n, ins) { var c = ins[1] ? 1 : 0; if (ins[0]) n.state.pc = 0; else if (c && !n.state.lastClk) n.state.pc = (n.state.pc + 1) & 0xFF; n.state.lastClk = c; return [n.state.pc]; } },
+  RAM16: { type: 'RAM16', name: '16-Byte RAM', cat: 'mem', bits: 8, era: 1971, desc: 'Read/Write RAM! Tap to edit memory cells.', inputs: [{ name: 'ADDR', bits: 8 }, { name: 'DATA', bits: 8 }, { name: 'WE', bits: 1 }, { name: 'CLK', bits: 1 }], outputs: [{ name: 'OUT', bits: 8 }], w: 148, h: 112, color: '#10b981', initState: function () { return { mem: [10, 20, 30, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], lastClk: 0 }; }, evalFn: function (n, ins) { var addr = (ins[0] || 0) & 0x0F; var c = ins[3] ? 1 : 0; if (c && !n.state.lastClk && ins[2]) n.state.mem[addr] = (ins[1] || 0) & 0xFF; n.state.lastClk = c; return [n.state.mem[addr]]; } },
+  ROM16: { type: 'ROM16', name: '16-Byte ROM', cat: 'mem', bits: 8, era: 1971, desc: 'Program ROM! Tap to edit instructions.', inputs: [{ name: 'ADDR', bits: 8 }], outputs: [{ name: 'OP', bits: 8 }, { name: 'ARG', bits: 8 }], w: 146, h: 100, color: '#f59e0b', initState: function () { return { code: [[1, 2], [2, 4], [3, 8], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]] }; }, evalFn: function (n, ins) { var p = n.state.code[(ins[0] || 0) & 0x0F] || [0, 0]; return [p[0] & 0xFF, p[1] & 0xFF]; } },
+  SSD_NVME: { type: 'SSD_NVME', name: 'NVMe Flash SSD', cat: 'mem', bits: 8, era: 2012, desc: 'High-speed persistent block storage.', inputs: [{ name: 'LBA', bits: 8 }, { name: 'EN', bits: 1 }], outputs: [{ name: 'DATA', bits: 8 }, { name: 'RDY', bits: 1 }], w: 144, h: 82, color: '#38bdf8', evalFn: function (n, ins) { return [ins[1] ? (((ins[0] || 0) * 3 + 7) & 0xFF) : 0, ins[1] ? 1 : 0]; } },
+  CTRL_DEC: { type: 'CTRL_DEC', name: 'Control Decoder', cat: 'arch', bits: 8, era: 1985, desc: 'Decodes opcodes into ALU OP and WE signals.', inputs: [{ name: 'OP', bits: 8 }], outputs: [{ name: 'ALU_OP', bits: 8 }, { name: 'WE', bits: 1 }], w: 146, h: 82, color: '#00f0ff', evalFn: function (n, ins) { var op = ins[0] || 0; return [op & 7, op === 2 ? 1 : 0]; } },
+  FPU_UNIT: { type: 'FPU_UNIT', name: 'FPU Math Unit', cat: 'arch', bits: 8, era: 1985, desc: 'Floating/fixed scaling math co-processor.', inputs: [{ name: 'A', bits: 8 }, { name: 'B', bits: 8 }], outputs: [{ name: 'RES', bits: 8 }], w: 136, h: 78, color: '#a855f7', evalFn: function (n, ins) { return [((((ins[0] || 0) * (ins[1] || 1)) >> 1) & 0xFF)]; } },
+  TENSOR_CORE: { type: 'TENSOR_CORE', name: 'AI Tensor Core', cat: 'arch', bits: 8, era: 2026, desc: 'Matrix multiply-accumulate AI engine.', inputs: [{ name: 'X', bits: 8 }, { name: 'W', bits: 8 }], outputs: [{ name: 'OUT', bits: 8 }], w: 142, h: 80, color: '#00ff88', evalFn: function (n, ins) { return [Math.min(255, (((ins[0] || 0) * (ins[1] || 0)) >> 3))]; } },
+  GPU_SHADER: { type: 'GPU_SHADER', name: 'Pixel Shader', cat: 'gpu', bits: 8, era: 1998, desc: 'Outputs X, Y, COL and DRAW for GPU screen.', inputs: [{ name: 'CLK', bits: 1 }], outputs: [{ name: 'X', bits: 8 }, { name: 'Y', bits: 8 }, { name: 'COL', bits: 8 }, { name: 'DRAW', bits: 1 }], w: 146, h: 106, color: '#ec4899', initState: function () { return { x: 0, y: 0, f: 0, lastClk: 0 }; }, evalFn: function (n, ins) { var c = ins[0] ? 1 : 0; if (c && !n.state.lastClk) { n.state.x++; if (n.state.x >= 8) { n.state.x = 0; n.state.y++; if (n.state.y >= 8) { n.state.y = 0; n.state.f++; } } } n.state.lastClk = c; return [n.state.x, n.state.y, ((n.state.x + n.state.y + n.state.f) % 6) + 1, 1]; } },
+  GPU_SCREEN: { type: 'GPU_SCREEN', name: '8x8 RGB GPU Screen', cat: 'gpu', bits: 8, era: 1985, desc: 'Draws pixels at X (0-7), Y (0-7) with COL when WR=1.', inputs: [{ name: 'X', bits: 8 }, { name: 'Y', bits: 8 }, { name: 'COL', bits: 8 }, { name: 'WR', bits: 1 }], outputs: [], w: 178, h: 178, color: '#00f0ff', initState: function () { var a = []; for (var i = 0; i < 64; i++) a.push(0); return { vram: a }; }, evalFn: function (n, ins) { if (ins[3]) n.state.vram[(((ins[1] || 0) & 7) * 8) + ((ins[0] || 0) & 7)] = (ins[2] || 0) & 7; return []; } },
+  CAM_SENSOR: { type: 'CAM_SENSOR', name: 'Phone Camera ISP', cat: 'sensors', bits: 8, era: 1998, desc: 'Captures camera pixel stream on CLK.', inputs: [{ name: 'CLK', bits: 1 }], outputs: [{ name: 'X', bits: 8 }, { name: 'Y', bits: 8 }, { name: 'RGB', bits: 8 }, { name: 'WR', bits: 1 }], w: 146, h: 102, color: '#f43f5e', initState: function () { return { x: 0, y: 0, lastClk: 0 }; }, evalFn: function (n, ins) { var c = ins[0] ? 1 : 0; if (c && !n.state.lastClk) { n.state.x++; if (n.state.x >= 8) { n.state.x = 0; n.state.y = (n.state.y + 1) & 7; } } n.state.lastClk = c; return [n.state.x, n.state.y, (n.state.y < 4) ? 6 : 2, 1]; } },
+  BATTERY_CELL: { type: 'BATTERY_CELL', name: 'Smart Battery', cat: 'chassis', bits: 8, era: 1998, desc: 'Outputs charge % (0-100) and CHG status.', inputs: [{ name: 'CHG', bits: 1 }], outputs: [{ name: 'PCT', bits: 8 }], w: 142, h: 74, color: '#00ff88', initState: function () { return { pct: 80 }; }, evalFn: function (n, ins) { if (ins[0] && sim.tick % 5 === 0) n.state.pct = Math.min(100, n.state.pct + 1); return [n.state.pct]; } },
+  LASER_GATE: { type: 'LASER_GATE', name: 'Photonic Laser ALU', cat: 'photonics', bits: 8, era: 2050, desc: '2050 optical beam adder.', inputs: [{ name: 'A', bits: 8 }, { name: 'B', bits: 8 }], outputs: [{ name: 'OUT', bits: 8 }], w: 146, h: 78, color: '#ff3b6b', evalFn: function (n, ins) { return [(((ins[0] || 0) + (ins[1] || 0)) & 0xFF)]; } },
+  QUBIT_NODE: { type: 'QUBIT_NODE', name: 'Quantum Qubit', cat: 'quantum', bits: 1, era: 2150, desc: '2150 qubit gate with superposition & measurement.', inputs: [{ name: 'H', bits: 1 }, { name: 'MEAS', bits: 1 }], outputs: [{ name: 'Q', bits: 1 }], w: 142, h: 78, color: '#c084fc', initState: function () { return { q: 0, sup: false }; }, evalFn: function (n, ins) { if (ins[0]) n.state.sup = true; if (ins[1] && n.state.sup) { n.state.q = Math.random() > 0.5 ? 1 : 0; n.state.sup = false; } return [n.state.q]; } },
+  OMEGA_3000: { type: 'OMEGA_3000', name: 'Year 3000 Omega Core', cat: 'net', bits: 8, era: 3000, desc: 'Year 3000 singularity pattern engine.', inputs: [{ name: 'CLK', bits: 1 }], outputs: [{ name: 'X', bits: 8 }, { name: 'Y', bits: 8 }, { name: 'COL', bits: 8 }, { name: 'WR', bits: 1 }], w: 152, h: 106, color: '#00f0ff', initState: function () { return { t: 0, lastClk: 0 }; }, evalFn: function (n, ins) { var c = ins[0] ? 1 : 0; if (c && !n.state.lastClk) n.state.t++; n.state.lastClk = c; var x = (n.state.t * 3) & 7; var y = (n.state.t * 5) & 7; return [x, y, ((x ^ y) + n.state.t) % 7 + 1, 1]; } }
+};
+
+var GPU_PALETTE = ['#0b1324', '#00f0ff', '#00ff88', '#ffb800', '#ff3b6b', '#a855f7', '#38bdf8', '#ffffff'];
+
+var CAMPAIGN_LEVELS = [
+  { id: 0, chapter: 'CH 1 • 1950', title: 'Universal NAND Gate', xpReward: 100, goal: 'Wire two Toggle Switches into a NAND Gate, then connect NAND OUT to an LED.', analogy: 'A NAND gate outputs 1 unless BOTH switches are 1.', verifySpec: { inputTypes: ['SWITCH', 'SWITCH'], outputTypes: ['LED'], truthTable: [{ ins: [0, 0], outs: [1] }, { ins: [0, 1], outs: [1] }, { ins: [1, 0], outs: [1] }, { ins: [1, 1], outs: [0] }] } },
+  { id: 1, chapter: 'CH 2 • 1950', title: 'NOT Inverter', xpReward: 120, goal: 'Connect 1 Toggle Switch to a NOT Inverter and wire OUT to an LED.', analogy: 'Turns 0 into 1 and 1 into 0.', verifySpec: { inputTypes: ['SWITCH'], outputTypes: ['LED'], truthTable: [{ ins: [0], outs: [1] }, { ins: [1], outs: [0] }] } },
+  { id: 2, chapter: 'CH 3 • 1962', title: 'AND Gate', xpReward: 140, goal: 'Wire two Toggle Switches into an AND Gate and connect OUT to an LED.', analogy: 'Outputs 1 only when both inputs are 1.', verifySpec: { inputTypes: ['SWITCH', 'SWITCH'], outputTypes: ['LED'], truthTable: [{ ins: [0, 0], outs: [0] }, { ins: [0, 1], outs: [0] }, { ins: [1, 0], outs: [0] }, { ins: [1, 1], outs: [1] }] } },
+  { id: 3, chapter: 'CH 4 • 1962', title: 'XOR Gate', xpReward: 180, goal: 'Wire two Toggle Switches into an XOR Gate and connect OUT to an LED.', analogy: 'Outputs 1 when inputs are different.', verifySpec: { inputTypes: ['SWITCH', 'SWITCH'], outputTypes: ['LED'], truthTable: [{ ins: [0, 0], outs: [0] }, { ins: [0, 1], outs: [1] }, { ins: [1, 0], outs: [1] }, { ins: [1, 1], outs: [0] }] } },
+  { id: 4, chapter: 'CH 5 • 1971', title: 'Half Adder', xpReward: 220, goal: 'Wire two Toggle Switches into a Half Adder; SUM to LED 1 and CRY to LED 2.', analogy: '1 + 1 in binary equals SUM 0 and CARRY 1.', verifySpec: { inputTypes: ['SWITCH', 'SWITCH'], outputTypes: ['LED', 'LED'], truthTable: [{ ins: [0, 0], outs: [0, 0] }, { ins: [0, 1], outs: [1, 0] }, { ins: [1, 0], outs: [1, 0] }, { ins: [1, 1], outs: [0, 1] }] } }
+];
+
+var STOCK_PARTS = {
+  chassis: [{ id: 'ch_phone', name: 'Smartphone Frame', cost: 40, perf: 500 }, { id: 'ch_laptop', name: 'Laptop Unibody', cost: 75, perf: 900 }, { id: 'ch_pc', name: 'Desktop PC Tower', cost: 110, perf: 1400 }, { id: 'ch_console', name: 'Handheld Console Shell', cost: 65, perf: 850 }],
+  cpu: [{ id: 'cpu_8', name: '8-Bit CPU', cost: 60, perf: 700 }, { id: 'cpu_64', name: '64-Bit Multi-Core CPU', cost: 150, perf: 2600 }, { id: 'cpu_ai', name: 'AI Neural CPU', cost: 260, perf: 7200 }, { id: 'cpu_3000', name: 'Year 3000 CPU', cost: 850, perf: 40000 }],
+  gpu: [{ id: 'gpu_2d', name: '2D Pixel GPU', cost: 30, perf: 350 }, { id: 'gpu_3d', name: '3D Shader GPU', cost: 110, perf: 2100 }, { id: 'gpu_rt', name: 'RayTrace GPU', cost: 240, perf: 6800 }],
+  ram: [{ id: 'ram_4', name: '4GB RAM', cost: 25, perf: 450 }, { id: 'ram_16', name: '16GB RAM', cost: 60, perf: 1700 }, { id: 'ram_64', name: '64GB RAM', cost: 140, perf: 5000 }],
+  screen: [{ id: 'scr_lcd', name: 'LCD Screen', cost: 45, perf: 650 }, { id: 'scr_oled', name: 'OLED 120Hz Screen', cost: 95, perf: 1500 }, { id: 'scr_holo', name: 'MicroLED / Holo Screen', cost: 180, perf: 3200 }],
+  camera: [{ id: 'cam_std', name: 'Dual Camera Module', cost: 50, perf: 750 }, { id: 'cam_pro', name: 'Pro Triple Camera', cost: 110, perf: 1750 }],
+  battery: [{ id: 'bat_li', name: 'Li-Ion Battery', cost: 30, perf: 500 }, { id: 'bat_ss', name: 'Solid-State Battery', cost: 100, perf: 1500 }]
+};
+
+var sim = {
+  mode: 'campaign', running: true, speedMult: 1, tick: 0,
+  nodes: [], wires: [], nextId: 1,
+  selectedCategory: 'io', selectedWireColor: '#00f0ff', selectedNodeIds: [],
+  activeDrawerTab: 'lesson', currentLevelIdx: 0, completedLevels: [],
+  lastVerificationResults: null,
+  xp: 0, cash: 5000, unlockedEraIdx: 0,
+  inventions: [], launchedProducts: [],
+  deviceDraft: { name: 'NovaPhone', chassisId: 'ch_phone', cpuId: 'cpu_8', gpuId: 'gpu_2d', ramId: 'ram_4', screenId: 'scr_oled', cameraId: 'cam_std', batteryId: 'bat_li', retailPrice: 599 },
+  undoStack: [], redoStack: [],
+  camX: 40, camY: 110, zoom: 1,
+  draggingNode: false, dragStartWorld: { x: 0, y: 0 }, dragOrigPos: { x: 0, y: 0 },
+  panning: false, panStartX: 0, panStartY: 0,
+  wiringFrom: null, mouseWorldX: 0, mouseWorldY: 0
+};
+
+var canvas = null;
+var ctx = null;
+var canvasDpr = 1;   // <-- tracks the DPR actually used by resizeCanvas
+
+function hasId(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i] === id) return true; return false; }
+function addId(arr, id) { if (!hasId(arr, id)) arr.push(id); }
+
+function showToast(msg) {
+  try {
+    var c = document.getElementById('toast-container');
+    if (!c) return;
+    var el = document.createElement('div');
+    el.className = 'toast-msg';
+    el.textContent = msg;
+    c.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2400);
+  } catch (e) {}
+}
+
+function openModal(title, bodyHtml, footHtml) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  document.getElementById('modalFoot').innerHTML = footHtml || '<button type="button" class="icon-btn" onclick="closeModal()">Close</button>';
+  document.getElementById('modalBackdrop').className = 'modal-backdrop open';
+}
+function closeModal() { document.getElementById('modalBackdrop').className = 'modal-backdrop'; }
+
+function buildSavePayload() {
+  var invs = [];
+  for (var i = 0; i < sim.inventions.length; i++) {
+    var inv = sim.inventions[i];
+    invs.push({ id: inv.id, category: inv.category, name: inv.name, model: inv.model, color: inv.color, year: inv.year, score: inv.score });
+  }
+  var cleanNodes = [];
+  for (var j = 0; j < sim.nodes.length; j++) {
+    var n = sim.nodes[j];
+    cleanNodes.push({ id: n.id, type: n.type, x: n.x, y: n.y, state: n.state, outputs: n.outputs, invId: n.invId || null });
+  }
+  return { xp: sim.xp, cash: sim.cash, unlockedEraIdx: sim.unlockedEraIdx, completedLevels: sim.completedLevels.slice(), currentLevelIdx: sim.currentLevelIdx, inventions: invs, launchedProducts: sim.launchedProducts.slice(), board: { nodes: cleanNodes, wires: sim.wires.slice() } };
+}
+
+function reviveInvention(inv) {
+  inv.icDef = {
+    type: 'CUSTOM_IC', name: inv.name, cat: 'custom', bits: 8, era: inv.year,
+    desc: inv.category + ' (' + inv.model + ') • Score: ' + inv.score,
+    inputs: [{ name: 'IN0', bits: 8 }, { name: 'IN1', bits: 8 }],
+    outputs: [{ name: 'OUT0', bits: 8 }, { name: 'OUT1', bits: 1 }],
+    w: 136, h: 86, color: inv.color || '#ffb800',
+    initState: function () { return { acc: 0 }; },
+    evalFn: function (node, ins) {
+      node.state.acc = (node.state.acc + (ins[0] || 0) + (ins[1] || 0) + 1) & 0xFF;
+      return [node.state.acc, node.state.acc & 1];
+    }
+  };
+  return inv;
+}
+
+function applySavePayload(data) {
+  if (!data || typeof data.xp !== 'number' || !data.completedLevels) throw new Error('Invalid save');
+  sim.xp = Math.max(0, Math.floor(data.xp));
+  sim.cash = Math.max(0, Math.floor(data.cash || 5000));
+  sim.unlockedEraIdx = Math.max(0, Math.min(ERAS.length - 1, Math.floor(data.unlockedEraIdx || 0)));
+  sim.completedLevels = [];
+  for (var i = 0; i < data.completedLevels.length; i++) {
+    var cid = data.completedLevels[i];
+    if (typeof cid === 'number' && cid >= 0 && cid < CAMPAIGN_LEVELS.length) addId(sim.completedLevels, cid);
+  }
+  sim.currentLevelIdx = Math.max(0, Math.min(CAMPAIGN_LEVELS.length - 1, Math.floor(data.currentLevelIdx || 0)));
+  sim.inventions = [];
+  if (data.inventions) for (var k = 0; k < data.inventions.length; k++) sim.inventions.push(reviveInvention(data.inventions[k]));
+  sim.launchedProducts = data.launchedProducts ? data.launchedProducts.slice() : [];
+  if (data.board && data.board.nodes && data.board.wires) {
+    sim.nodes = [];
+    for (var nIdx = 0; nIdx < data.board.nodes.length; nIdx++) {
+      var nd = data.board.nodes[nIdx];
+      var found = null;
+      if (nd.invId) for (var m = 0; m < sim.inventions.length; m++) if (sim.inventions[m].id === nd.invId) found = sim.inventions[m];
+      nd.icDef = found ? found.icDef : null;
+      sim.nodes.push(nd);
+    }
+    sim.wires = data.board.wires.slice();
+  }
+  var maxId = 0;
+  for (var ni = 0; ni < sim.nodes.length; ni++) if (sim.nodes[ni].id > maxId) maxId = sim.nodes[ni].id;
+  for (var wi = 0; wi < sim.wires.length; wi++) if (sim.wires[wi].id > maxId) maxId = sim.wires[wi].id;
+  sim.nextId = maxId + 1;
+}
+
+function saveToStorage() {
+  try { localStorage.setItem('silicon_architect_savefile_v1', SaveCrypto.packSaveFile(buildSavePayload())); } catch (e) {}
+}
+function loadFromStorage() {
+  try {
+    var raw = localStorage.getItem('silicon_architect_savefile_v1');
+    if (!raw) return false;
+    applySavePayload(SaveCrypto.unpackSaveFile(raw));
+    return true;
+  } catch (e) { return false; }
+}
+
+function exportEncryptedSaveFile() {
+  try {
+    var packed = SaveCrypto.packSaveFile(buildSavePayload());
+    var era = ERAS[sim.unlockedEraIdx] || ERAS[0];
+    var fname = 'SiliconArchitect_' + era.year + 'Y_Ch' + (sim.currentLevelIdx + 1) + '.savefile';
+    var blob = new Blob([packed], { type: 'application/octet-stream' });
+    if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+      window.navigator.msSaveOrOpenBlob(blob, fname);
+    } else {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+    SoundFX.victory();
+    showToast('Saved encrypted ' + fname);
+  } catch (e) { showToast('Export failed'); }
+}
+
+function triggerImportSaveFile() {
+  var inp = document.getElementById('saveFileInput');
+  if (inp) { inp.value = ''; inp.click(); }
+}
+
+function handleSaveFileUpload(ev) {
+  var file = (ev && ev.target && ev.target.files) ? ev.target.files[0] : null;
+  if (!file) return;
+  if (!/\.savefile$/i.test(file.name)) { SoundFX.del(); showToast('Select a .savefile file'); return; }
+  var reader = new FileReader();
+  reader.onload = function (e) {
+    try {
+      applySavePayload(SaveCrypto.unpackSaveFile(e.target.result));
+      saveToStorage();
+      updateHeaderStats();
+      updateTopMissionHUD();
+      renderPalette();
+      renderDrawer();
+      evaluateCircuitTick();
+      SoundFX.victory();
+      showToast('Verified & loaded ' + file.name);
+    } catch (err) {
+      SoundFX.del();
+      showToast('TAMPER DETECTED: .savefile rejected!');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function pushUndoSnapshot() {
+  sim.undoStack.push(JSON.stringify({ nodes: sim.nodes, wires: sim.wires }));
+  if (sim.undoStack.length > 20) sim.undoStack.shift();
+  sim.redoStack = [];
+}
+
+function restoreIcDefs() {
+  for (var i = 0; i < sim.nodes.length; i++) {
+    var n = sim.nodes[i];
+    if (n.type === 'CUSTOM_IC' && n.invId) {
+      var found = null;
+      for (var j = 0; j < sim.inventions.length; j++) if (sim.inventions[j].id === n.invId) found = sim.inventions[j];
+      if (found) n.icDef = found.icDef;
+    }
+  }
+}
+
+function undoAction() {
+  if (sim.undoStack.length === 0) return;
+  sim.redoStack.push(JSON.stringify({ nodes: sim.nodes, wires: sim.wires }));
+  var prev = JSON.parse(sim.undoStack.pop());
+  sim.nodes = prev.nodes; sim.wires = prev.wires; sim.selectedNodeIds = [];
+  restoreIcDefs();
+  showToast('Undo');
+}
+
+function redoAction() {
+  if (sim.redoStack.length === 0) return;
+  sim.undoStack.push(JSON.stringify({ nodes: sim.nodes, wires: sim.wires }));
+  var next = JSON.parse(sim.redoStack.pop());
+  sim.nodes = next.nodes; sim.wires = next.wires; sim.selectedNodeIds = [];
+  restoreIcDefs();
+  showToast('Redo');
+}
+
+function getNodeDef(node) {
+  if (!node) return null;
+  if (node.type === 'CUSTOM_IC' && node.icDef) return node.icDef;
+  return COMPONENT_DEFS[node.type] || null;
+}
+
+function addNode(type, x, y, extra, recordUndo) {
+  var ext = extra || {};
+  var def = ext.icDef || COMPONENT_DEFS[type];
+  if (!def) return null;
+  if (recordUndo !== false) pushUndoSnapshot();
+  var outs = [];
+  for (var i = 0; i < def.outputs.length; i++) outs.push(0);
+  var node = { id: sim.nextId++, type: type, x: Math.round(x / 20) * 20, y: Math.round(y / 20) * 20, state: def.initState ? def.initState() : {}, outputs: outs, icDef: ext.icDef || null, invId: ext.invId || null };
+  sim.nodes.push(node);
+  if (recordUndo !== false) SoundFX.place();
+  return node;
+}
+
+function addWire(fromNodeId, fromPin, toNodeId, toPin, color, recordUndo) {
+  if (fromNodeId === toNodeId) return null;
+  var src = null, dst = null;
+  for (var i = 0; i < sim.nodes.length; i++) {
+    if (sim.nodes[i].id === fromNodeId) src = sim.nodes[i];
+    if (sim.nodes[i].id === toNodeId) dst = sim.nodes[i];
+  }
+  if (!src || !dst) return null;
+  var sDef = getNodeDef(src), dDef = getNodeDef(dst);
+  var oSpec = sDef.outputs[fromPin], iSpec = dDef.inputs[toPin];
+  if (!oSpec || !iSpec) return null;
+  if (oSpec.bits !== iSpec.bits) { showToast('Bit mismatch: ' + oSpec.bits + '-bit vs ' + iSpec.bits + '-bit'); return null; }
+  if (recordUndo !== false) pushUndoSnapshot();
+  var kept = [];
+  for (var w = 0; w < sim.wires.length; w++) if (!(sim.wires[w].toNodeId === toNodeId && sim.wires[w].toPin === toPin)) kept.push(sim.wires[w]);
+  sim.wires = kept;
+  var wire = { id: sim.nextId++, fromNodeId: fromNodeId, fromPin: fromPin, toNodeId: toNodeId, toPin: toPin, bits: oSpec.bits, color: color || sim.selectedWireColor };
+  sim.wires.push(wire);
+  if (recordUndo !== false) SoundFX.wire();
+  return wire;
+}
+
+function deleteSelectedNodes() {
+  if (sim.selectedNodeIds.length === 0) return;
+  pushUndoSnapshot();
+  var kn = [];
+  for (var i = 0; i < sim.nodes.length; i++) if (!hasId(sim.selectedNodeIds, sim.nodes[i].id)) kn.push(sim.nodes[i]);
+  var kw = [];
+  for (var w = 0; w < sim.wires.length; w++) {
+    var wr = sim.wires[w];
+    if (!hasId(sim.selectedNodeIds, wr.fromNodeId) && !hasId(sim.selectedNodeIds, wr.toNodeId)) kw.push(wr);
+  }
+  sim.nodes = kn; sim.wires = kw; sim.selectedNodeIds = [];
+  SoundFX.del();
+}
+
+function getPinPosition(node, isOutput, pinIdx) {
+  var def = getNodeDef(node);
+  if (!def) return { x: node.x, y: node.y };   // safety fallback (never throw)
+  var count = isOutput ? def.outputs.length : def.inputs.length;
+  return { x: isOutput ? (node.x + def.w) : node.x, y: node.y + (def.h / (count + 1)) * (pinIdx + 1) };
+}
+
+function getInputPinValue(node, pinIdx) {
+  var wire = null;
+  for (var i = 0; i < sim.wires.length; i++) if (sim.wires[i].toNodeId === node.id && sim.wires[i].toPin === pinIdx) { wire = sim.wires[i]; break; }
+  if (!wire) return 0;
+  for (var j = 0; j < sim.nodes.length; j++) if (sim.nodes[j].id === wire.fromNodeId) return sim.nodes[j].outputs[wire.fromPin] || 0;
+  return 0;
+}
+
+function evaluateCircuitTick() {
+  sim.tick++;
+  for (var step = 0; step < 3; step++) {
+    var nextOuts = {};
+    for (var i = 0; i < sim.nodes.length; i++) {
+      var n = sim.nodes[i], def = getNodeDef(n);
+      if (!def || !def.evalFn) continue;
+      var ins = [];
+      for (var p = 0; p < def.inputs.length; p++) ins.push(getInputPinValue(n, p));
+      nextOuts[n.id] = def.evalFn(n, ins, sim.tick);
+    }
+    for (var k = 0; k < sim.nodes.length; k++) if (nextOuts[sim.nodes[k].id]) sim.nodes[k].outputs = nextOuts[sim.nodes[k].id];
+  }
+  var era = ERAS[sim.unlockedEraIdx] || ERAS[0];
+  var tc = document.getElementById('tickCounter');
+  if (tc) tc.textContent = 'Cycle: ' + sim.tick + ' • ' + era.clockLabel;
+}
+
+function settleCircuit(iterations) {
+  var iters = iterations || 4;
+  for (var step = 0; step < iters; step++) {
+    var nextOuts = {};
+    for (var i = 0; i < sim.nodes.length; i++) {
+      var n = sim.nodes[i], def = getNodeDef(n);
+      if (!def || !def.evalFn) continue;
+      var ins = [];
+      for (var p = 0; p < def.inputs.length; p++) ins.push(getInputPinValue(n, p));
+      nextOuts[n.id] = def.evalFn(n, ins, sim.tick);
+    }
+    for (var k = 0; k < sim.nodes.length; k++) if (nextOuts[sim.nodes[k].id]) sim.nodes[k].outputs = nextOuts[sim.nodes[k].id];
+  }
+}
+
+function resizeCanvas() {
+  if (!canvas || !canvas.parentElement || !ctx) return;
+  var rect = canvas.parentElement.getBoundingClientRect();
+  var w = Math.max(240, rect.width || canvas.parentElement.clientWidth || 600);
+  var h = Math.max(240, rect.height || canvas.parentElement.clientHeight || 400);
+  var dpr = chosenEdition === 'legacy' ? 1 : (window.devicePixelRatio || 1);
+  canvasDpr = dpr;
+  canvas.width = Math.floor(w * dpr);
+  canvas.height = Math.floor(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function drawRoundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawGrid() {
+  var step = 20 * sim.zoom;
+  if (step < 8) return;
+  var dpr = canvasDpr || 1;
+  var w = canvas.clientWidth || Math.floor(canvas.width / dpr);
+  var h = canvas.clientHeight || Math.floor(canvas.height / dpr);
+  ctx.strokeStyle = chosenEdition === 'legacy' ? '#131f38' : 'rgba(34, 50, 84, 0.34)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (var x = sim.camX % step; x < w; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+  for (var y = sim.camY % step; y < h; y += step) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+  ctx.stroke();
+}
+
+function drawWireLine(x1, y1, x2, y2, val, bits, color, isPreview) {
+  var dx = Math.max(40, Math.abs(x2 - x1) * 0.5);
+  var high = val > 0;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.bezierCurveTo(x1 + dx, y1, x2 - dx, y2, x2, y2);
+  if (bits === 8) { ctx.lineWidth = 4.5; ctx.strokeStyle = isPreview ? '#ffb800' : (high ? '#ffb800' : '#4a3515'); }
+  else { ctx.lineWidth = high ? 3 : 2; ctx.strokeStyle = isPreview ? color : (high ? color : '#273759'); }
+  ctx.stroke();
+  if (bits === 8 && !isPreview) {
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    ctx.fillStyle = '#0d1424';
+    drawRoundRect(mx - 16, my - 8, 32, 16, 4); ctx.fill();
+    ctx.fillStyle = high ? '#fef08a' : '#8ca0c8';
+    ctx.font = 'bold 9.5px monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(val), mx, my);
+  }
+  ctx.restore();
+}
+
+function drawNodeVisual(node) {
+  var def = getNodeDef(node);
+  if (!def) return;
+  var selected = hasId(sim.selectedNodeIds, node.id);
+  var cx = node.x + def.w / 2;
+  var cy = node.y + def.h / 2 + 6;
+  ctx.save();
+  ctx.fillStyle = '#111a2e';
+  ctx.strokeStyle = selected ? '#00f0ff' : def.color;
+  ctx.lineWidth = selected ? 2.5 : 1.5;
+  drawRoundRect(node.x, node.y, def.w, def.h, 8);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#192642';
+  drawRoundRect(node.x + 1, node.y + 1, def.w - 2, 19, 7); ctx.fill();
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 9.5px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(def.name, node.x + def.w / 2, node.y + 11);
+
+  if (node.type === 'SWITCH') {
+    var on = node.state.val === 1;
+    ctx.fillStyle = on ? '#00ff88' : '#1e293b';
+    drawRoundRect(cx - 20, cy - 10, 40, 20, 10); ctx.fill();
+    ctx.fillStyle = '#050811';
+    ctx.beginPath(); ctx.arc(on ? cx + 10 : cx - 10, cy, 7, 0, Math.PI * 2); ctx.fill();
+  } else if (node.type === 'BUTTON') {
+    ctx.fillStyle = node.state.val ? '#ffb800' : '#334155';
+    ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 8px sans-serif'; ctx.fillText('PUSH', cx, cy + 3);
+  } else if (node.type === 'CLOCK') {
+    ctx.fillStyle = node.state.val ? '#a855f7' : '#1e293b';
+    drawRoundRect(cx - 26, cy - 10, 52, 20, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px monospace';
+    ctx.fillText(node.state.val ? 'HIGH 1' : 'LOW 0', cx, cy + 3);
+  } else if (node.type === 'LED') {
+    var lv = getInputPinValue(node, 0);
+    ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+    ctx.fillStyle = lv ? '#00ff88' : '#17233b'; ctx.fill();
+    ctx.strokeStyle = lv ? '#ffffff' : '#334155'; ctx.lineWidth = 2; ctx.stroke();
+  } else if (node.type === 'BYTE_INPUT') {
+    ctx.fillStyle = '#070b14';
+    drawRoundRect(cx - 34, cy - 12, 68, 24, 5); ctx.fill();
+    ctx.fillStyle = '#ffb800'; ctx.font = 'bold 11px monospace';
+    ctx.fillText(String(node.state.val), cx, cy + 3);
+  } else if (node.type === 'BYTE_MONITOR') {
+    var mv = getInputPinValue(node, 0) & 0xFF;
+    ctx.fillStyle = '#070b14';
+    drawRoundRect(cx - 38, cy - 13, 76, 26, 5); ctx.fill();
+    ctx.fillStyle = '#00f0ff'; ctx.font = 'bold 12px monospace';
+    ctx.fillText(mv + ' (0x' + mv.toString(16).toUpperCase() + ')', cx, cy + 3);
+  } else if (node.type === 'GPU_SCREEN') {
+    var gx = node.x + 31, gy = node.y + 30, cell = 14.5;
+    for (var py = 0; py < 8; py++) {
+      for (var px = 0; px < 8; px++) {
+        ctx.fillStyle = GPU_PALETTE[node.state.vram[py * 8 + px] || 0];
+        ctx.fillRect(gx + px * cell, gy + py * cell, cell - 1, cell - 1);
+      }
+    }
+  }
+
+  var pinR = chosenEdition === 'legacy' ? 7 : 6;
+  for (var ip = 0; ip < def.inputs.length; ip++) {
+    var iPos = getPinPosition(node, false, ip);
+    var iVal = getInputPinValue(node, ip);
+    ctx.beginPath(); ctx.arc(iPos.x, iPos.y, pinR, 0, Math.PI * 2);
+    ctx.fillStyle = iVal > 0 ? '#00ff88' : '#1e293b'; ctx.fill();
+    ctx.strokeStyle = def.inputs[ip].bits === 8 ? '#ffb800' : '#00f0ff'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'left';
+    ctx.fillText(def.inputs[ip].name, iPos.x + 9, iPos.y);
+  }
+  for (var op = 0; op < def.outputs.length; op++) {
+    var oPos = getPinPosition(node, true, op);
+    var oVal = node.outputs[op] || 0;
+    ctx.beginPath(); ctx.arc(oPos.x, oPos.y, pinR, 0, Math.PI * 2);
+    ctx.fillStyle = oVal > 0 ? '#00f0ff' : '#1e293b'; ctx.fill();
+    ctx.strokeStyle = def.outputs[op].bits === 8 ? '#ffb800' : '#00ff88'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'right';
+    ctx.fillText(def.outputs[op].name, oPos.x - 9, oPos.y);
+  }
+  ctx.restore();
+}
+
+// ===== TRAIL-FREE RENDER LOOP =====
+function renderCanvas() {
+  if (!canvas || !ctx) return;
+
+  // 1. Reset transform to identity and clear the FULL backing store.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // 2. Re-apply the DPR transform that resizeCanvas established.
+  var dpr = canvasDpr || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // 3. Draw grid (CSS-pixel coordinates under DPR transform).
+  drawGrid();
+
+  // 4. Camera transform — try/finally guarantees restore() even on error.
+  ctx.save();
+  try {
+    ctx.translate(sim.camX, sim.camY);
+    ctx.scale(sim.zoom, sim.zoom);
+
+    // Wires
+    for (var i = 0; i < sim.wires.length; i++) {
+      var wr = sim.wires[i], src = null, dst = null;
+      for (var n = 0; n < sim.nodes.length; n++) {
+        if (sim.nodes[n].id === wr.fromNodeId) src = sim.nodes[n];
+        if (sim.nodes[n].id === wr.toNodeId) dst = sim.nodes[n];
+      }
+      if (!src || !dst) continue;
+      var p1 = getPinPosition(src, true, wr.fromPin);
+      var p2 = getPinPosition(dst, false, wr.toPin);
+      drawWireLine(p1.x, p1.y, p2.x, p2.y, src.outputs[wr.fromPin] || 0, wr.bits, wr.color, false);
+    }
+
+    // Wire preview while dragging from an output pin
+    if (sim.wiringFrom) {
+      var wSrc = null;
+      for (var s = 0; s < sim.nodes.length; s++) if (sim.nodes[s].id === sim.wiringFrom.nodeId) wSrc = sim.nodes[s];
+      if (wSrc) {
+        var wDef = getNodeDef(wSrc);
+        if (wDef && wDef.outputs[sim.wiringFrom.pinIdx]) {
+          var wp1 = getPinPosition(wSrc, true, sim.wiringFrom.pinIdx);
+          drawWireLine(wp1.x, wp1.y, sim.mouseWorldX, sim.mouseWorldY, 1,
+                       wDef.outputs[sim.wiringFrom.pinIdx].bits, sim.selectedWireColor, true);
+        }
+      }
+    }
+
+    // Nodes
+    for (var k = 0; k < sim.nodes.length; k++) drawNodeVisual(sim.nodes[k]);
+  } finally {
+    ctx.restore();
+  }
+}
+
+var lastTickTime = 0;
+function mainLoop(ts) {
+  try {
+    var now = ts || (new Date().getTime());
+    if (!lastTickTime) lastTickTime = now;
+    if (sim.running) {
+      var baseFps = chosenEdition === 'legacy' ? 10 : 14;
+      if (now - lastTickTime >= 1000 / (baseFps * sim.speedMult)) {
+        evaluateCircuitTick();
+        lastTickTime = now;
+      }
+    }
+    renderCanvas();
+  } catch (e) {}
+  var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function (fn) { return setTimeout(function () { fn(new Date().getTime()); }, 33); };
+  raf(mainLoop);
+}
+
+function dist2d(x1, y1, x2, y2) { var dx = x1 - x2, dy = y1 - y2; return Math.sqrt(dx * dx + dy * dy); }
+function clientToWorld(cx, cy) {
+  var rect = canvas.getBoundingClientRect();
+  return { x: (cx - rect.left - sim.camX) / sim.zoom, y: (cy - rect.top - sim.camY) / sim.zoom };
+}
+
+function findPinAt(wx, wy) {
+  var hitR = (chosenEdition === 'legacy' ? 20 : 14) / sim.zoom;
+  for (var i = sim.nodes.length - 1; i >= 0; i--) {
+    var n = sim.nodes[i], def = getNodeDef(n);
+    if (!def) continue;
+    for (var p = 0; p < def.outputs.length; p++) {
+      var op = getPinPosition(n, true, p);
+      if (dist2d(wx, wy, op.x, op.y) <= hitR) return { nodeId: n.id, isOutput: true, pinIdx: p };
+    }
+    for (var ip = 0; ip < def.inputs.length; ip++) {
+      var inp = getPinPosition(n, false, ip);
+      if (dist2d(wx, wy, inp.x, inp.y) <= hitR) return { nodeId: n.id, isOutput: false, pinIdx: ip };
+    }
+  }
+  return null;
+}
+
+function findNodeAt(wx, wy) {
+  for (var i = sim.nodes.length - 1; i >= 0; i--) {
+    var n = sim.nodes[i], def = getNodeDef(n);
+    if (def && wx >= n.x && wx <= n.x + def.w && wy >= n.y && wy <= n.y + def.h) return n;
+  }
+  return null;
+}
+
+var downPt = { x: 0, y: 0 };
+var tappedNode = null;
+
+function onDown(cx, cy) {
+  downPt = { x: cx, y: cy };
+  var w = clientToWorld(cx, cy);
+  sim.mouseWorldX = w.x; sim.mouseWorldY = w.y;
+  var pin = findPinAt(w.x, w.y);
+  if (pin) {
+    if (pin.isOutput) { sim.wiringFrom = { nodeId: pin.nodeId, pinIdx: pin.pinIdx }; return; }
+    else if (sim.wiringFrom) { addWire(sim.wiringFrom.nodeId, sim.wiringFrom.pinIdx, pin.nodeId, pin.pinIdx); sim.wiringFrom = null; return; }
+  } else if (sim.wiringFrom) { sim.wiringFrom = null; }
+  var node = findNodeAt(w.x, w.y);
+  if (node) {
+    tappedNode = node;
+    sim.selectedNodeIds = [node.id];
+    sim.draggingNode = true;
+    sim.dragStartWorld = { x: w.x, y: w.y };
+    sim.dragOrigPos = { x: node.x, y: node.y };
+    if (sim.activeDrawerTab === 'inspect') renderDrawer();
+    return;
+  }
+  tappedNode = null;
+  sim.selectedNodeIds = [];
+  sim.panning = true;
+  sim.panStartX = cx - sim.camX;
+  sim.panStartY = cy - sim.camY;
+}
+
+function onMove(cx, cy) {
+  var w = clientToWorld(cx, cy);
+  sim.mouseWorldX = w.x; sim.mouseWorldY = w.y;
+  if (sim.draggingNode && sim.selectedNodeIds.length > 0) {
+    var id = sim.selectedNodeIds[0];
+    for (var i = 0; i < sim.nodes.length; i++) {
+      if (sim.nodes[i].id === id) {
+        sim.nodes[i].x = Math.round((sim.dragOrigPos.x + (w.x - sim.dragStartWorld.x)) / 20) * 20;
+        sim.nodes[i].y = Math.round((sim.dragOrigPos.y + (w.y - sim.dragStartWorld.y)) / 20) * 20;
+        break;
+      }
+    }
+  } else if (sim.panning) {
+    sim.camX = cx - sim.panStartX;
+    sim.camY = cy - sim.panStartY;
+  }
+}
+
+function onUp(cx, cy) {
+  var moved = dist2d(cx, cy, downPt.x, downPt.y);
+  var w = clientToWorld(cx, cy);
+  if (sim.wiringFrom) {
+    var pin = findPinAt(w.x, w.y);
+    if (pin && !pin.isOutput) { addWire(sim.wiringFrom.nodeId, sim.wiringFrom.pinIdx, pin.nodeId, pin.pinIdx); sim.wiringFrom = null; }
+  }
+  if (moved < 10 && tappedNode) handleNodeTap(tappedNode);
+  sim.draggingNode = false;
+  sim.panning = false;
+  tappedNode = null;
+}
+
+function attachCanvasEvents() {
+  canvas.addEventListener('mousedown', function (e) { if (e.button !== 2) onDown(e.clientX, e.clientY); }, false);
+  window.addEventListener('mousemove', function (e) { if (sim.draggingNode || sim.panning || sim.wiringFrom) onMove(e.clientX, e.clientY); }, false);
+  window.addEventListener('mouseup', function (e) { onUp(e.clientX, e.clientY); }, false);
+  canvas.addEventListener('touchstart', function (e) { if (e.touches && e.touches.length > 0) { e.preventDefault(); onDown(e.touches[0].clientX, e.touches[0].clientY); } }, false);
+  canvas.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 0) { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); } }, false);
+  canvas.addEventListener('touchend', function (e) {
+    var t = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : { clientX: downPt.x, clientY: downPt.y };
+    onUp(t.clientX, t.clientY);
+  }, false);
+  canvas.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+    var w = clientToWorld(e.clientX, e.clientY);
+    var n = findNodeAt(w.x, w.y);
+    if (n) { sim.selectedNodeIds = [n.id]; deleteSelectedNodes(); }
+  }, false);
+}
+
+function handleNodeTap(node) {
+  if (node.type === 'SWITCH') { node.state.val = node.state.val ? 0 : 1; SoundFX.click(node.state.val === 1); }
+  else if (node.type === 'BUTTON') { node.state.val = 1; node.state.timer = 4; SoundFX.click(true); }
+  else if (node.type === 'BYTE_INPUT') openByteModal(node);
+  else if (node.type === 'CLOCK') {
+    var sp = [16, 8, 3, 1];
+    node.state.period = sp[(sp.indexOf(node.state.period) + 1) % sp.length];
+    showToast('Clock period: ' + node.state.period + ' tick(s)');
+  }
+  else if (node.type === 'RAM16') openRAMModal(node);
+  else if (node.type === 'ROM16') openROMModal(node);
+}
+
+function zoomCanvas(f) {
+  sim.zoom = Math.min(2, Math.max(0.4, sim.zoom * f));
+  var zl = document.getElementById('zoomLabel');
+  if (zl) zl.textContent = Math.round(sim.zoom * 100) + '%';
+}
+function resetView() {
+  sim.camX = 40; sim.camY = 110; sim.zoom = 1;
+  var zl = document.getElementById('zoomLabel');
+  if (zl) zl.textContent = '100%';
+}
+function toggleSimRunning() {
+  sim.running = !sim.running;
+  var b = document.getElementById('btnPlayPause');
+  b.textContent = sim.running ? 'Pause' : 'Play';
+  b.className = sim.running ? 'icon-btn active' : 'icon-btn';
+}
+function stepSingleTick() {
+  sim.running = false;
+  var b = document.getElementById('btnPlayPause');
+  b.textContent = 'Play'; b.className = 'icon-btn';
+  evaluateCircuitTick();
+}
+function cycleSimSpeed() {
+  var s = [1, 3, 6];
+  sim.speedMult = s[(s.indexOf(sim.speedMult) + 1) % s.length];
+  document.getElementById('btnSpeed').textContent = sim.speedMult + 'x';
+}
+function toggleSound() {
+  document.getElementById('btnSound').textContent = SoundFX.toggle() ? 'Sound: ON' : 'Sound: OFF';
+}
+function setWireColor(c, el) {
+  sim.selectedWireColor = c;
+  var dots = document.querySelectorAll('.color-dot');
+  for (var i = 0; i < dots.length; i++) dots[i].className = dots[i] === el ? 'color-dot active' : 'color-dot';
+}
+
+function updateHeaderStats() {
+  var era = sim.mode === 'sandbox' ? ERAS[ERAS.length - 1] : (ERAS[sim.unlockedEraIdx] || ERAS[0]);
+  document.getElementById('eraYearLabel').textContent = String(era.year);
+  document.getElementById('xpLabel').textContent = sim.xp + ' XP';
+  document.getElementById('cashLabel').textContent = '$' + sim.cash;
+  document.getElementById('deviceCountBadge').textContent = String(sim.launchedProducts.length + sim.inventions.length);
+}
+
+function updateTopMissionHUD() {
+  var lvl = sim.mode === 'sandbox' ? null : (CAMPAIGN_LEVELS[sim.currentLevelIdx] || CAMPAIGN_LEVELS[0]);
+  var badge = document.getElementById('missionBadge');
+  var title = document.getElementById('missionTitle');
+  var goal = document.getElementById('missionGoal');
+  var actions = document.getElementById('missionActions');
+  if (sim.mode === 'sandbox') {
+    badge.textContent = 'SANDBOX • ALL ERAS';
+    title.textContent = 'Free Build Mode';
+    goal.textContent = 'All components unlocked. Build any circuit, then verify or save.';
+  } else {
+    badge.textContent = lvl.chapter;
+    title.textContent = lvl.title;
+    goal.textContent = lvl.goal;
+  }
+  var html = '';
+  if (sim.mode !== 'sandbox') {
+    html += '<button type="button" class="icon-btn green" onclick="verifyCircuit()">Verify</button>';
+    html += '<button type="button" class="icon-btn cyan" onclick="aiAutoSolveCurrentLevel()">Auto-Solve</button>';
+  } else {
+    html += '<button type="button" class="icon-btn cyan" onclick="aiInspectCurrentCircuit()">Diagnose</button>';
+  }
+  html += '<button type="button" class="icon-btn" onclick="clearBoard()">Clear</button>';
+  actions.innerHTML = html;
+}
+
+function clearBoard() {
+  if (sim.nodes.length === 0) return;
+  pushUndoSnapshot();
+  sim.nodes = []; sim.wires = []; sim.selectedNodeIds = [];
+  SoundFX.del();
+  showToast('Board cleared');
+}
+
+function setGameMode(mode) {
+  sim.mode = mode === 'sandbox' ? 'sandbox' : 'campaign';
+  document.getElementById('btnModeCampaign').className = sim.mode === 'campaign' ? 'mode-btn active' : 'mode-btn';
+  document.getElementById('btnModeSandbox').className = sim.mode === 'sandbox' ? 'mode-btn active' : 'mode-btn';
+  updateHeaderStats();
+  updateTopMissionHUD();
+  renderPalette();
+  showToast(sim.mode === 'sandbox' ? 'Sandbox: all eras unlocked' : 'Academy mode');
+}
+
+function selectLevel(idx) {
+  if (idx < 0 || idx >= CAMPAIGN_LEVELS.length) return;
+  sim.currentLevelIdx = idx;
+  updateTopMissionHUD();
+  renderDrawer();
+}
+
+function selectCategory(cat) {
+  sim.selectedCategory = cat;
+  var tabs = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < tabs.length; i++) {
+    var act = tabs[i].getAttribute('data-cat') === cat;
+    var clean = tabs[i].className.replace(/\s*active\b/g, '');
+    tabs[i].className = act ? (clean + ' active') : clean;
+  }
+  renderPalette();
+}
+
+function renderPalette() {
+  var list = document.getElementById('componentList');
+  var sEl = document.getElementById('compSearch');
+  var q = sEl ? (sEl.value || '').toLowerCase().replace(/^\s+|\s+$/g, '') : '';
+  var maxYr = sim.mode === 'sandbox' ? 3000 : ((ERAS[sim.unlockedEraIdx] && ERAS[sim.unlockedEraIdx].year) || 1950);
+
+  if (sim.selectedCategory === 'custom') {
+    var h = '<button type="button" class="icon-btn amber" style="width:100%;margin-bottom:6px;justify-content:center;" onclick="openInnovationLabModal()">+ Fabricate Custom Part</button>';
+    if (sim.inventions.length === 0) {
+      h += '<div style="font-size:11px;color:#8ea3cc;text-align:center;padding:8px;">No custom parts yet. Tap Part Lab to make a CPU, GPU, RAM, or Screen.</div>';
+    } else {
+      for (var i = 0; i < sim.inventions.length; i++) {
+        var inv = sim.inventions[i];
+        h += '<button type="button" class="comp-card" onclick="spawnCustomInvention(\'' + inv.id + '\')">' +
+          '<div class="comp-info"><div class="comp-title">' + inv.name + ' (' + inv.category + ')</div>' +
+          '<div class="comp-desc">' + inv.model + ' • Score: ' + inv.score + '</div></div>' +
+          '<div><span class="comp-badge bus">8b</span><span class="comp-badge">' + inv.year + '</span></div></button>';
+      }
+    }
+    list.innerHTML = h;
+    return;
+  }
+
+  var html = '';
+  for (var k in COMPONENT_DEFS) {
+    if (!COMPONENT_DEFS.hasOwnProperty(k)) continue;
+    var def = COMPONENT_DEFS[k];
+    var matchCat = q ? true : (def.cat === sim.selectedCategory);
+    var matchQ = !q || def.name.toLowerCase().indexOf(q) !== -1 || def.desc.toLowerCase().indexOf(q) !== -1;
+    if (!matchCat || !matchQ) continue;
+    var locked = def.era > maxYr;
+    html += '<button type="button" class="comp-card' + (locked ? ' locked' : '') + '" onclick="spawnFromPalette(\'' + def.type + '\')">' +
+      '<div class="comp-info"><div class="comp-title">' + (locked ? '[' + def.era + '] ' : '') + def.name + '</div>' +
+      '<div class="comp-desc">' + def.desc + '</div></div>' +
+      '<div><span class="comp-badge' + (def.bits === 8 ? ' bus' : '') + '">' + (def.bits === 8 ? '8b' : '1b') + '</span>' +
+      '<span class="comp-badge">' + def.era + '</span></div></button>';
+  }
+  list.innerHTML = html;
+}
+
+function spawnFromPalette(type) {
+  var def = COMPONENT_DEFS[type];
+  if (!def) return;
+  var maxYr = sim.mode === 'sandbox' ? 3000 : ((ERAS[sim.unlockedEraIdx] && ERAS[sim.unlockedEraIdx].year) || 1950);
+  if (def.era > maxYr) { showToast('Unlocks in Year ' + def.era + '! Advance era or switch to Sandbox.'); return; }
+  var cw = canvas.clientWidth || 600, ch = canvas.clientHeight || 400;
+  var n = addNode(type, (cw / 2 - sim.camX) / sim.zoom - def.w / 2, (ch / 2 - sim.camY) / sim.zoom - def.h / 2);
+  if (n) { sim.selectedNodeIds = [n.id]; if (sim.activeDrawerTab === 'inspect') renderDrawer(); }
+}
+
+function spawnCustomInvention(invId) {
+  for (var i = 0; i < sim.inventions.length; i++) {
+    if (sim.inventions[i].id === invId) {
+      var inv = sim.inventions[i];
+      var cw = canvas.clientWidth || 600, ch = canvas.clientHeight || 400;
+      var n = addNode('CUSTOM_IC', (cw / 2 - sim.camX) / sim.zoom - 68, (ch / 2 - sim.camY) / sim.zoom - 40, { icDef: inv.icDef, invId: inv.id });
+      if (n) sim.selectedNodeIds = [n.id];
+      break;
+    }
+  }
+}
+
+function toggleRightDrawer() {
+  var ws = document.getElementById('workspace');
+  ws.className = ws.className === 'hide-right' ? '' : 'hide-right';
+  resizeCanvas();
+}
+
+function switchDrawerTab(tab) {
+  sim.activeDrawerTab = tab;
+  var map = { lesson: 'dtabLesson', verify: 'dtabVerify', inspect: 'dtabInspect', save: 'dtabSave' };
+  for (var k in map) {
+    var el = document.getElementById(map[k]);
+    if (el) el.className = k === tab ? 'dtab active' : 'dtab';
+  }
+  renderDrawer();
+}
+
+function renderDrawer() {
+  var body = document.getElementById('drawerBody');
+  if (!body) return;
+
+  if (sim.activeDrawerTab === 'lesson') {
+    var lvl = CAMPAIGN_LEVELS[sim.currentLevelIdx] || CAMPAIGN_LEVELS[0];
+    var pills = '';
+    for (var i = 0; i < CAMPAIGN_LEVELS.length; i++) {
+      var c = CAMPAIGN_LEVELS[i];
+      var cls = 'chap-pill';
+      if (hasId(sim.completedLevels, c.id)) cls += ' done';
+      if (i === sim.currentLevelIdx) cls += ' active';
+      pills += '<div class="' + cls + '" onclick="selectLevel(' + i + ')">' + (i + 1) + '</div>';
+    }
+    body.innerHTML =
+      '<div style="font-size:10px;font-weight:800;color:#8ea3cc;margin-bottom:5px;">ACADEMY (1950–3000)</div>' +
+      '<div class="chapter-nav">' + pills + '</div>' +
+      '<div class="lesson-box">' +
+        '<h3>' + lvl.chapter + ' — ' + lvl.title + '</h3>' +
+        '<p>' + lvl.goal + '</p>' +
+        '<div class="analogy-card"><strong>Analogy:</strong> ' + lvl.analogy + '</div>' +
+        '<p style="font-size:10.5px;color:#00ff88;font-family:monospace;font-weight:800;">Reward: ' + lvl.xpReward + ' XP</p>' +
+        '<button type="button" class="icon-btn green" style="width:100%;justify-content:center;margin-top:8px;" onclick="verifyCircuit()">Verify Circuit</button>' +
+      '</div>';
+  } else if (sim.activeDrawerTab === 'verify') {
+    var vh = '<div style="font-size:10px;font-weight:800;color:#8ea3cc;margin-bottom:6px;">TRUTH TABLE VERIFICATION</div>';
+    if (!sim.lastVerificationResults) {
+      vh += '<p style="font-size:11.5px;color:#cbd5e1;">No verification run yet. Wire your circuit then tap Verify on the mission HUD.</p>';
+    } else {
+      var nIn = sim.lastVerificationResults[0].ins.length;
+      var nOut = sim.lastVerificationResults[0].actual.length;
+      vh += '<table class="truth-table"><thead><tr>';
+      for (var ci = 0; ci < nIn; ci++) vh += '<th>I' + ci + '</th>';
+      for (var co = 0; co < nOut; co++) vh += '<th>O' + co + '</th>';
+      vh += '<th>Result</th></tr></thead><tbody>';
+      for (var r = 0; r < sim.lastVerificationResults.length; r++) {
+        var row = sim.lastVerificationResults[r];
+        vh += '<tr class="' + (row.pass ? 'pass-row' : 'fail-row') + '">';
+        for (var ii = 0; ii < nIn; ii++) vh += '<td>' + row.ins[ii] + '</td>';
+        for (var oo = 0; oo < nOut; oo++) vh += '<td>' + row.actual[oo] + '</td>';
+        vh += '<td>' + (row.pass ? 'PASS' : 'FAIL') + '</td></tr>';
+      }
+      vh += '</tbody></table>';
+    }
+    body.innerHTML = vh;
+  } else if (sim.activeDrawerTab === 'inspect') {
+    var ih = '<div style="font-size:10px;font-weight:800;color:#8ea3cc;margin-bottom:6px;">COMPONENT INSPECTOR</div>';
+    if (sim.selectedNodeIds.length === 0) {
+      ih += '<p style="font-size:11.5px;color:#cbd5e1;">Tap a component to inspect it.</p>';
+    } else {
+      var node = null;
+      for (var ni = 0; ni < sim.nodes.length; ni++) if (sim.nodes[ni].id === sim.selectedNodeIds[0]) node = sim.nodes[ni];
+      if (node) {
+        var def = getNodeDef(node);
+        if (def) {
+          ih += '<div class="slot-card">' +
+            '<div class="slot-header"><span>' + def.name + '</span><span>' + def.era + '</span></div>' +
+            '<div style="font-size:11px;color:#cbd5e1;line-height:1.4;margin-bottom:6px;">' + def.desc + '</div>' +
+            '<div style="font-size:10.5px;color:#8ea3cc;">Bits: ' + def.bits + '</div>';
+          for (var ipx = 0; ipx < def.inputs.length; ipx++) {
+            ih += '<div style="font-size:10.5px;color:#94a3b8;font-family:monospace;">IN ' + def.inputs[ipx].name + ' = ' + (getInputPinValue(node, ipx) || 0) + '</div>';
+          }
+          for (var opx = 0; opx < def.outputs.length; opx++) {
+            ih += '<div style="font-size:10.5px;color:#00f0ff;font-family:monospace;">OUT ' + def.outputs[opx].name + ' = ' + (node.outputs[opx] || 0) + '</div>';
+          }
+          ih += '</div>';
+          if (node.type === 'SWITCH' || node.type === 'BUTTON') ih += '<div style="font-size:11px;color:#ffb800;">Tap component on canvas to toggle.</div>';
+          ih += '<button type="button" class="icon-btn danger" style="width:100%;justify-content:center;margin-top:6px;" onclick="deleteSelectedNodes()">Delete Component</button>';
+        }
+      }
+    }
+    body.innerHTML = ih;
+  } else if (sim.activeDrawerTab === 'save') {
+    body.innerHTML =
+      '<div style="font-size:10px;font-weight:800;color:#8ea3cc;margin-bottom:6px;">ENCRYPTED SAVEFILE</div>' +
+      '<div class="lesson-box" style="margin-bottom:8px;">' +
+        '<p style="font-size:11px;">Your progress, XP, cash, inventions, and circuit board are packed into a tamper-proof <code>.savefile</code>.</p>' +
+        '<p style="font-size:11px;">Any modification is detected via dual FNV-1a signatures and rejected on load.</p>' +
+      '</div>' +
+      '<button type="button" class="icon-btn cyan" style="width:100%;justify-content:center;margin-bottom:6px;" onclick="exportEncryptedSaveFile()">Export .savefile</button>' +
+      '<button type="button" class="icon-btn green" style="width:100%;justify-content:center;margin-bottom:6px;" onclick="triggerImportSaveFile()">Import .savefile</button>' +
+      '<button type="button" class="icon-btn danger" style="width:100%;justify-content:center;" onclick="resetProgress()">Reset Progress</button>';
+  }
+}
+
+function resetProgress() {
+  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  try { localStorage.removeItem('silicon_architect_savefile_v1'); } catch (e) {}
+  sim.xp = 0; sim.cash = 5000; sim.unlockedEraIdx = 0;
+  sim.completedLevels = []; sim.currentLevelIdx = 0;
+  sim.inventions = []; sim.launchedProducts = [];
+  sim.nodes = []; sim.wires = []; sim.selectedNodeIds = [];
+  sim.nextId = 1;
+  sim.lastVerificationResults = null;
+  updateHeaderStats(); updateTopMissionHUD(); renderPalette(); renderDrawer();
+  showToast('Progress reset');
+}
+
+function verifyCircuit() {
+  if (sim.mode === 'sandbox') { showToast('Sandbox has no truth table. Use Diagnose.'); return; }
+  var lvl = CAMPAIGN_LEVELS[sim.currentLevelIdx];
+  if (!lvl || !lvl.verifySpec) return;
+  var spec = lvl.verifySpec;
+  var switches = [], leds = [];
+  for (var i = 0; i < sim.nodes.length; i++) {
+    if (sim.nodes[i].type === 'SWITCH') switches.push(sim.nodes[i]);
+    if (sim.nodes[i].type === 'LED') leds.push(sim.nodes[i]);
+  }
+  var numIn = spec.truthTable[0].ins.length;
+  var numOut = spec.truthTable[0].outs.length;
+  if (switches.length < numIn) { showToast('Need at least ' + numIn + ' Toggle Switch(es)'); return; }
+  if (leds.length < numOut) { showToast('Need at least ' + numOut + ' LED(s)'); return; }
+
+  var results = [];
+  var allPass = true;
+  for (var r = 0; r < spec.truthTable.length; r++) {
+    var row = spec.truthTable[r];
+    for (var s = 0; s < numIn; s++) switches[s].state.val = row.ins[s] ? 1 : 0;
+    settleCircuit(4);
+    var actual = [];
+    for (var o = 0; o < numOut; o++) actual.push(getInputPinValue(leds[o], 0) ? 1 : 0);
+    var pass = true;
+    for (var p = 0; p < numOut; p++) if (actual[p] !== (row.outs[p] ? 1 : 0)) pass = false;
+    results.push({ ins: row.ins.slice(), expected: row.outs.slice(), actual: actual, pass: pass });
+    if (!pass) allPass = false;
+  }
+  sim.lastVerificationResults = results;
+  switchDrawerTab('verify');
+
+  if (allPass) {
+    if (!hasId(sim.completedLevels, lvl.id)) {
+      addId(sim.completedLevels, lvl.id);
+      sim.xp += lvl.xpReward;
+      SoundFX.victory();
+      showToast('PASS! +' + lvl.xpReward + ' XP');
+    } else {
+      showToast('PASS (already completed)');
+    }
+    saveToStorage();
+    updateHeaderStats();
+    updateTopMissionHUD();
+  } else {
+    SoundFX.del();
+    showToast('Some rows failed — check the Table tab.');
+  }
+}
+
+function openByteModal(node) {
+  var html = '<div class="form-group"><label>Byte Value (0-255)</label>' +
+    '<input type="number" class="text-input" id="byteVal" value="' + (node.state.val || 0) + '" min="0" max="255" /></div>';
+  var foot = '<button type="button" class="icon-btn" onclick="closeModal()">Cancel</button>' +
+    '<button type="button" class="icon-btn green" onclick="saveByteModal(' + node.id + ')">Save</button>';
+  openModal('Set 8-Bit Bus Value', html, foot);
+}
+function saveByteModal(nodeId) {
+  var v = parseInt(document.getElementById('byteVal').value, 10);
+  if (isNaN(v)) v = 0;
+  v = Math.max(0, Math.min(255, v));
+  for (var i = 0; i < sim.nodes.length; i++) if (sim.nodes[i].id === nodeId) { sim.nodes[i].state.val = v; break; }
+  closeModal();
+}
+
+function openRAMModal(node) {
+  var cells = '';
+  for (var i = 0; i < 16; i++) {
+    cells += '<div style="display:inline-block;width:24%;margin:1% 0.5%;text-align:center;">' +
+      '<div style="font-size:9px;color:#8ea3cc;font-family:monospace;">0x' + i.toString(16).toUpperCase() + '</div>' +
+      '<input type="number" class="text-input" id="ram' + i + '" value="' + (node.state.mem[i] || 0) + '" min="0" max="255" style="padding:4px;font-size:11px;text-align:center;" />' +
+      '</div>';
+  }
+  var foot = '<button type="button" class="icon-btn" onclick="closeModal()">Cancel</button>' +
+    '<button type="button" class="icon-btn green" onclick="saveRAMModal(' + node.id + ')">Save</button>';
+  openModal('Edit 16-Byte RAM', '<div>' + cells + '</div>', foot);
+}
+function saveRAMModal(nodeId) {
+  for (var i = 0; i < sim.nodes.length; i++) {
+    if (sim.nodes[i].id === nodeId) {
+      for (var a = 0; a < 16; a++) {
+        var el = document.getElementById('ram' + a);
+        if (el) sim.nodes[i].state.mem[a] = Math.max(0, Math.min(255, parseInt(el.value, 10) || 0));
+      }
+      break;
+    }
+  }
+  closeModal();
+}
+
+function openROMModal(node) {
+  var cells = '';
+  for (var i = 0; i < 16; i++) {
+    var pair = node.state.code[i] || [0, 0];
+    cells += '<div style="display:flex;gap:4px;margin-bottom:3px;align-items:center;">' +
+      '<span style="font-size:10px;color:#8ea3cc;font-family:monospace;width:34px;">0x' + i.toString(16).toUpperCase() + '</span>' +
+      '<input type="number" class="text-input" id="romOp' + i + '" value="' + pair[0] + '" min="0" max="255" style="padding:4px;font-size:11px;width:80px;" />' +
+      '<input type="number" class="text-input" id="romArg' + i + '" value="' + pair[1] + '" min="0" max="255" style="padding:4px;font-size:11px;width:80px;" />' +
+      '</div>';
+  }
+  var foot = '<button type="button" class="icon-btn" onclick="closeModal()">Cancel</button>' +
+    '<button type="button" class="icon-btn green" onclick="saveROMModal(' + node.id + ')">Save</button>';
+  openModal('Edit 16-Byte ROM (OP / ARG)', '<div>' + cells + '</div>', foot);
+}
+function saveROMModal(nodeId) {
+  for (var i = 0; i < sim.nodes.length; i++) {
+    if (sim.nodes[i].id === nodeId) {
+      for (var a = 0; a < 16; a++) {
+        var opEl = document.getElementById('romOp' + a);
+        var argEl = document.getElementById('romArg' + a);
+        if (opEl && argEl) sim.nodes[i].state.code[a] = [
+          Math.max(0, Math.min(255, parseInt(opEl.value, 10) || 0)),
+          Math.max(0, Math.min(255, parseInt(argEl.value, 10) || 0))
+        ];
+      }
+      break;
+    }
+  }
+  closeModal();
+}
+
+function openTimelineModal() {
+  var html = '<div style="font-size:11px;color:#cbd5e1;margin-bottom:10px;">Research eras unlock newer components. Spend XP to advance.</div>';
+  for (var i = 0; i < ERAS.length; i++) {
+    var e = ERAS[i];
+    var unlocked = i <= sim.unlockedEraIdx;
+    var canUnlock = i === sim.unlockedEraIdx + 1 && sim.xp >= e.xpCost;
+    html += '<div class="era-card' + (unlocked ? ' unlocked' : '') + '">' +
+      '<div style="flex:1;min-width:0;">' +
+        '<div style="font-size:12.5px;font-weight:800;color:#fff;">' + e.year + ' — ' + e.name + '</div>' +
+        '<div style="font-size:10.5px;color:#8ea3cc;">' + e.process + ' • ' + e.clockLabel + '</div>' +
+        '<div style="font-size:10.5px;color:#cbd5e1;margin-top:2px;">' + e.desc + '</div>' +
+      '</div>' +
+      '<div style="text-align:right;">' +
+        (unlocked ? '<span class="xp-val">UNLOCKED</span>' :
+          '<div style="font-size:10.5px;color:#ffb800;font-family:monospace;">' + e.xpCost + ' XP</div>' +
+          (canUnlock ? '<button type="button" class="icon-btn green" onclick="unlockEra(' + i + ')">Unlock</button>' : '')) +
+      '</div>' +
+    '</div>';
+  }
+  openModal('Research Timeline (1950–3000)', html);
+}
+
+function unlockEra(idx) {
+  if (idx !== sim.unlockedEraIdx + 1) return;
+  var e = ERAS[idx];
+  if (sim.xp < e.xpCost) { showToast('Not enough XP'); return; }
+  sim.xp -= e.xpCost;
+  sim.unlockedEraIdx = idx;
+  updateHeaderStats();
+  renderPalette();
+  saveToStorage();
+  SoundFX.victory();
+  showToast('Unlocked ' + e.year + ' — ' + e.name);
+  openTimelineModal();
+}
+
+function openInnovationLabModal() {
+  var html =
+    '<div class="form-group"><label>Part Name</label><input type="text" class="text-input" id="invName" value="My Custom IC" /></div>' +
+    '<div class="form-group"><label>Category</label>' +
+      '<select class="text-input" id="invCategory">' +
+        '<option>CPU</option><option>GPU</option><option>RAM</option><option>Screen</option><option>Sensor</option><option>Custom</option>' +
+      '</select></div>' +
+    '<div class="form-group"><label>Model / Architecture</label><input type="text" class="text-input" id="invModel" value="Nova-1" /></div>' +
+    '<div class="form-group"><label>Color</label><input type="color" class="text-input" id="invColor" value="#ffb800" style="height:36px;padding:2px;" /></div>' +
+    '<div class="form-group"><label>Score (1-1000)</label><input type="number" class="text-input" id="invScore" value="500" min="1" max="1000" /></div>' +
+    '<p style="font-size:11px;color:#8ea3cc;">Fabricating a part costs $200 and adds it to "My Parts" palette.</p>';
+  var foot = '<button type="button" class="icon-btn" onclick="closeModal()">Cancel</button>' +
+    '<button type="button" class="icon-btn green" onclick="fabricateInvention()">Fabricate ($200)</button>';
+  openModal('Part Innovation Lab', html, foot);
+}
+
+function fabricateInvention() {
+  if (sim.cash < 200) { showToast('Not enough cash ($200 required)'); return; }
+  var name = (document.getElementById('invName').value || 'Custom IC').slice(0, 40);
+  var cat = document.getElementById('invCategory').value;
+  var model = (document.getElementById('invModel').value || 'Model').slice(0, 40);
+  var color = document.getElementById('invColor').value || '#ffb800';
+  var score = Math.max(1, Math.min(1000, parseInt(document.getElementById('invScore').value, 10) || 500));
+  sim.cash -= 200;
+  var year = ERAS[sim.unlockedEraIdx].year;
+  var inv = {
+    id: 'inv_' + (new Date().getTime()) + '_' + Math.floor(Math.random() * 9999),
+    category: cat, name: name, model: model, color: color, year: year, score: score
+  };
+  reviveInvention(inv);
+  sim.inventions.push(inv);
+  updateHeaderStats();
+  saveToStorage();
+  closeModal();
+  selectCategory('custom');
+  SoundFX.victory();
+  showToast('Fabricated ' + name + '!');
+}
+
+function openDeviceStudioModal() {
+  var d = sim.deviceDraft;
+  function opts(list, sel) {
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      h += '<option value="' + list[i].id + '"' + (list[i].id === sel ? ' selected' : '') + '>' + list[i].name + ' ($' + list[i].cost + ')</option>';
+    }
+    return h;
+  }
+  var html =
+    '<div class="form-group"><label>Device Name</label><input type="text" class="text-input" id="devName" value="' + d.name + '" /></div>' +
+    '<div class="form-group"><label>Chassis</label><select class="text-input" id="devChassis">' + opts(STOCK_PARTS.chassis, d.chassisId) + '</select></div>' +
+    '<div class="form-group"><label>CPU</label><select class="text-input" id="devCpu">' + opts(STOCK_PARTS.cpu, d.cpuId) + '</select></div>' +
+    '<div class="form-group"><label>GPU</label><select class="text-input" id="devGpu">' + opts(STOCK_PARTS.gpu, d.gpuId) + '</select></div>' +
+    '<div class="form-group"><label>RAM</label><select class="text-input" id="devRam">' + opts(STOCK_PARTS.ram, d.ramId) + '</select></div>' +
+    '<div class="form-group"><label>Screen</label><select class="text-input" id="devScreen">' + opts(STOCK_PARTS.screen, d.screenId) + '</select></div>' +
+    '<div class="form-group"><label>Camera</label><select class="text-input" id="devCamera">' + opts(STOCK_PARTS.camera, d.cameraId) + '</select></div>' +
+    '<div class="form-group"><label>Battery</label><select class="text-input" id="devBattery">' + opts(STOCK_PARTS.battery, d.batteryId) + '</select></div>' +
+    '<div class="form-group"><label>Retail Price ($)</label><input type="number" class="text-input" id="devPrice" value="' + d.retailPrice + '" min="50" max="99999" /></div>';
+  var foot = '<button type="button" class="icon-btn" onclick="closeModal()">Cancel</button>' +
+    '<button type="button" class="icon-btn green" onclick="launchDevice()">Launch Device</button>';
+  openModal('Device Assembly Studio', html, foot);
+}
+
+function findPart(list, id) {
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return list[0];
+}
+
+function launchDevice() {
+  var d = sim.deviceDraft;
+  d.name = (document.getElementById('devName').value || 'Device').slice(0, 40);
+  d.chassisId = document.getElementById('devChassis').value;
+  d.cpuId = document.getElementById('devCpu').value;
+  d.gpuId = document.getElementById('devGpu').value;
+  d.ramId = document.getElementById('devRam').value;
+  d.screenId = document.getElementById('devScreen').value;
+  d.cameraId = document.getElementById('devCamera').value;
+  d.batteryId = document.getElementById('devBattery').value;
+  d.retailPrice = Math.max(50, parseInt(document.getElementById('devPrice').value, 10) || 599);
+  var chassis = findPart(STOCK_PARTS.chassis, d.chassisId);
+  var cpu = findPart(STOCK_PARTS.cpu, d.cpuId);
+  var gpu = findPart(STOCK_PARTS.gpu, d.gpuId);
+  var ram = findPart(STOCK_PARTS.ram, d.ramId);
+  var screen = findPart(STOCK_PARTS.screen, d.screenId);
+  var camera = findPart(STOCK_PARTS.camera, d.cameraId);
+  var battery = findPart(STOCK_PARTS.battery, d.batteryId);
+  var cost = chassis.cost + cpu.cost + gpu.cost + ram.cost + screen.cost + camera.cost + battery.cost;
+  var perf = chassis.perf + cpu.perf + gpu.perf + ram.perf + screen.perf + camera.perf + battery.perf;
+  if (sim.cash < cost) { showToast('Need $' + cost + ' to build'); return; }
+  sim.cash -= cost;
+  var margin = d.retailPrice - cost;
+  var eraYear = ERAS[sim.unlockedEraIdx].year;
+  var product = {
+    id: 'p_' + (new Date().getTime()),
+    name: d.name, year: eraYear, cost: cost, perf: perf, price: d.retailPrice, margin: margin,
+    parts: { chassis: d.chassisId, cpu: d.cpuId, gpu: d.gpuId, ram: d.ramId, screen: d.screenId, camera: d.cameraId, battery: d.batteryId }
+  };
+  sim.launchedProducts.push(product);
+  var sold = 100 + Math.floor(Math.random() * 200);
+  var revenue = sold * d.retailPrice;
+  sim.cash += revenue;
+  sim.xp += Math.max(10, Math.floor(perf / 100));
+  updateHeaderStats();
+  saveToStorage();
+  closeModal();
+  SoundFX.victory();
+  showToast('Launched ' + d.name + '! Sold ' + sold + ' units for $' + revenue);
+}
+
+function openMuseumModal() {
+  var html = '<div style="font-size:11px;color:#cbd5e1;margin-bottom:10px;">Storefront — your launched products and custom inventions.</div>';
+  if (sim.launchedProducts.length === 0 && sim.inventions.length === 0) {
+    html += '<p style="font-size:11.5px;color:#8ea3cc;">No products yet. Build a device or fabricate a part to populate the store.</p>';
+  }
+  if (sim.launchedProducts.length > 0) {
+    html += '<div style="font-size:10px;color:#00ff88;font-weight:800;margin:8px 0 4px;">LAUNCHED PRODUCTS</div>';
+    for (var i = 0; i < sim.launchedProducts.length; i++) {
+      var p = sim.launchedProducts[i];
+      html += '<div class="slot-card"><div class="slot-header"><span>' + p.name + '</span><span>' + p.year + '</span></div>' +
+        '<div style="font-size:10.5px;color:#cbd5e1;">Price: $' + p.price + ' • Cost: $' + p.cost + ' • Perf: ' + p.perf + '</div></div>';
+    }
+  }
+  if (sim.inventions.length > 0) {
+    html += '<div style="font-size:10px;color:#ffb800;font-weight:800;margin:8px 0 4px;">CUSTOM INVENTIONS</div>';
+    for (var j = 0; j < sim.inventions.length; j++) {
+      var inv = sim.inventions[j];
+      html += '<div class="slot-card"><div class="slot-header"><span>' + inv.name + '</span><span>' + inv.year + '</span></div>' +
+        '<div style="font-size:10.5px;color:#cbd5e1;">' + inv.category + ' • ' + inv.model + ' • Score: ' + inv.score + '</div></div>';
+    }
+  }
+  openModal('Store & Museum', html);
+}
+
+function openTemplatesModal() {
+  var html = '<div style="font-size:11px;color:#cbd5e1;margin-bottom:10px;">Load a demo circuit into the workspace. Replaces current board (Undo available).</div>';
+  var demos = [
+    { name: 'half_adder', title: 'Half Adder', desc: '2 switches + adder + 2 LEDs' },
+    { name: 'full_adder', title: 'Full Adder', desc: '3 switches + adder + 2 LEDs' },
+    { name: 'alu8_demo', title: '8-Bit ALU', desc: 'Bus dials + ALU + monitor' },
+    { name: 'counter4', title: '4-Bit Counter', desc: 'Clock + PC + monitor' },
+    { name: 'gpu_mini', title: 'Mini GPU', desc: 'Clock + shader + 8x8 screen' }
+  ];
+  for (var i = 0; i < demos.length; i++) {
+    html += '<div class="slot-card"><div class="slot-header"><span>' + demos[i].title + '</span></div>' +
+      '<div style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">' + demos[i].desc + '</div>' +
+      '<button type="button" class="icon-btn green" style="width:100%;justify-content:center;" onclick="aiBuildCircuitPreset(\'' + demos[i].name + '\'); closeModal();">Load Demo</button></div>';
+  }
+  openModal('Demo Circuits', html);
+}
+
+function ensureAiPanelOpen() {
+  var p = document.getElementById('siliconAiPanel');
+  if (p.className.indexOf('open') === -1) p.className = 'open';
+  var feed = document.getElementById('aiChatFeed');
+  if (feed && !feed.innerHTML) addAiMessage('Hello! I am Silicon AI. Ask me about gates, CPUs, pricing, or tap a quick chip.', false);
+}
+
+function toggleSiliconAI() {
+  var p = document.getElementById('siliconAiPanel');
+  if (p.className.indexOf('open') !== -1) p.className = '';
+  else { p.className = 'open'; ensureAiPanelOpen(); }
+}
+
+function addAiMessage(text, isUser) {
+  var feed = document.getElementById('aiChatFeed');
+  if (!feed) return;
+  var el = document.createElement('div');
+  el.className = 'ai-msg ' + (isUser ? 'user' : 'bot');
+  el.textContent = text;
+  feed.appendChild(el);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function aiInspectCurrentCircuit() {
+  ensureAiPanelOpen();
+  var counts = {};
+  for (var i = 0; i < sim.nodes.length; i++) {
+    var t = sim.nodes[i].type;
+    counts[t] = (counts[t] || 0) + 1;
+  }
+  var parts = [];
+  for (var k in counts) if (counts.hasOwnProperty(k)) parts.push(k + '×' + counts[k]);
+  var msg = 'Board: ' + sim.nodes.length + ' component(s), ' + sim.wires.length + ' wire(s). ';
+  if (sim.nodes.length === 0) msg += 'Empty board — spawn parts from the palette.';
+  else if (sim.wires.length === 0) msg += 'No wires yet — drag from an output pin to an input pin.';
+  else msg += 'Contents: ' + parts.join(', ') + '.';
+  addAiMessage(msg, false);
+}
+
+function aiAdviseDevicePricing() {
+  ensureAiPanelOpen();
+  var d = sim.deviceDraft;
+  var chassis = findPart(STOCK_PARTS.chassis, d.chassisId);
+  var cpu = findPart(STOCK_PARTS.cpu, d.cpuId);
+  var gpu = findPart(STOCK_PARTS.gpu, d.gpuId);
+  var ram = findPart(STOCK_PARTS.ram, d.ramId);
+  var screen = findPart(STOCK_PARTS.screen, d.screenId);
+  var camera = findPart(STOCK_PARTS.camera, d.cameraId);
+  var battery = findPart(STOCK_PARTS.battery, d.batteryId);
+  var cost = chassis.cost + cpu.cost + gpu.cost + ram.cost + screen.cost + camera.cost + battery.cost;
+  var suggested = Math.round(cost * 1.6);
+  var msg = 'Draft: ' + d.name + '. Build cost: $' + cost + '. Suggested retail: $' + suggested + '. Current price: $' + d.retailPrice + '. ';
+  if (d.retailPrice < cost) msg += 'WARNING: Selling at a loss!';
+  else if (d.retailPrice < cost * 1.2) msg += 'Thin margin — raise price.';
+  else if (d.retailPrice > cost * 2.5) msg += 'Price is high — sales may be slow.';
+  else msg += 'Healthy margin.';
+  addAiMessage(msg, false);
+}
+
+function aiAutoSolveCurrentLevel() {
+  ensureAiPanelOpen();
+  if (sim.mode === 'sandbox') { addAiMessage('Sandbox has no level to solve. Try a preset chip.', false); return; }
+  var lvl = CAMPAIGN_LEVELS[sim.currentLevelIdx];
+  if (!lvl) return;
+  pushUndoSnapshot();
+  sim.nodes = []; sim.wires = []; sim.selectedNodeIds = [];
+  var baseX = (canvas.clientWidth / 2 - sim.camX) / sim.zoom;
+  var baseY = (canvas.clientHeight / 2 - sim.camY) / sim.zoom;
+  var numIn = lvl.verifySpec.truthTable[0].ins.length;
+  var numOut = lvl.verifySpec.truthTable[0].outs.length;
+  var switches = [], leds = [];
+  for (var i = 0; i < numIn; i++) switches.push(addNode('SWITCH', baseX - 300 + i * 130, baseY - 150, null, false));
+  var core = null;
+  if (lvl.id === 0) core = addNode('NAND', baseX - 60, baseY - 60, null, false);
+  else if (lvl.id === 1) core = addNode('NOT', baseX - 60, baseY - 60, null, false);
+  else if (lvl.id === 2) core = addNode('AND', baseX - 60, baseY - 60, null, false);
+  else if (lvl.id === 3) core = addNode('XOR', baseX - 60, baseY - 60, null, false);
+  else if (lvl.id === 4) core = addNode('HALF_ADDER', baseX - 60, baseY - 80, null, false);
+  if (!core) { addAiMessage('No auto-solver for this level.', false); return; }
+  for (var o = 0; o < numOut; o++) leds.push(addNode('LED', baseX + 130 + o * 110, baseY - 60 + o * 60, null, false));
+  var coreDef = getNodeDef(core);
+  for (var s = 0; s < numIn && s < coreDef.inputs.length; s++) addWire(switches[s].id, 0, core.id, s, sim.selectedWireColor, false);
+  for (var oo = 0; oo < numOut && oo < coreDef.outputs.length; oo++) addWire(core.id, oo, leds[oo].id, 0, sim.selectedWireColor, false);
+  renderDrawer();
+  addAiMessage('Auto-solved Level ' + (sim.currentLevelIdx + 1) + ': ' + lvl.title + '. Tap Verify to confirm.', false);
+  showToast('Auto-solved!');
+}
+
+function aiBuildCircuitPreset(name) {
+  ensureAiPanelOpen();
+  pushUndoSnapshot();
+  sim.nodes = []; sim.wires = []; sim.selectedNodeIds = [];
+  var baseX = (canvas.clientWidth / 2 - sim.camX) / sim.zoom;
+  var baseY = (canvas.clientHeight / 2 - sim.camY) / sim.zoom;
+  var cx = baseX - 100, cy = baseY - 100;
+
+  if (name === 'half_adder') {
+    var s1 = addNode('SWITCH', cx - 200, cy - 30, null, false);
+    var s2 = addNode('SWITCH', cx - 200, cy + 50, null, false);
+    var ha = addNode('HALF_ADDER', cx, cy - 20, null, false);
+    var l1 = addNode('LED', cx + 220, cy - 40, null, false);
+    var l2 = addNode('LED', cx + 220, cy + 40, null, false);
+    addWire(s1.id, 0, ha.id, 0, sim.selectedWireColor, false);
+    addWire(s2.id, 0, ha.id, 1, sim.selectedWireColor, false);
+    addWire(ha.id, 0, l1.id, 0, sim.selectedWireColor, false);
+    addWire(ha.id, 1, l2.id, 0, sim.selectedWireColor, false);
+    addAiMessage('Half Adder built: 2 switches → SUM & CARRY LEDs.', false);
+  } else if (name === 'full_adder') {
+    var a = addNode('SWITCH', cx - 260, cy - 80, null, false);
+    var b = addNode('SWITCH', cx - 260, cy + 10, null, false);
+    var cin = addNode('SWITCH', cx - 260, cy + 100, null, false);
+    var fa = addNode('FULL_ADDER', cx - 20, cy, null, false);
+    var ls = addNode('LED', cx + 240, cy - 40, null, false);
+    var lc = addNode('LED', cx + 240, cy + 40, null, false);
+    addWire(a.id, 0, fa.id, 0, sim.selectedWireColor, false);
+    addWire(b.id, 0, fa.id, 1, sim.selectedWireColor, false);
+    addWire(cin.id, 0, fa.id, 2, sim.selectedWireColor, false);
+    addWire(fa.id, 0, ls.id, 0, sim.selectedWireColor, false);
+    addWire(fa.id, 1, lc.id, 0, sim.selectedWireColor, false);
+    addAiMessage('Full Adder built: A + B + CIN → SUM & COUT.', false);
+  } else if (name === 'alu8_demo') {
+    var av = addNode('BYTE_INPUT', cx - 260, cy - 60, null, false);
+    var bv = addNode('BYTE_INPUT', cx - 260, cy + 40, null, false);
+    var ov = addNode('BYTE_INPUT', cx - 260, cy + 140, null, false);
+    var alu = addNode('ALU8', cx, cy, null, false);
+    var mon = addNode('BYTE_MONITOR', cx + 280, cy - 10, null, false);
+    addWire(av.id, 0, alu.id, 0, sim.selectedWireColor, false);
+    addWire(bv.id, 0, alu.id, 1, sim.selectedWireColor, false);
+    addWire(ov.id, 0, alu.id, 2, sim.selectedWireColor, false);
+    addWire(alu.id, 0, mon.id, 0, sim.selectedWireColor, false);
+    addAiMessage('8-bit ALU demo: set A, B, OP (0-5) on the bus dials; monitor shows result.', false);
+  } else if (name === 'counter4') {
+    var clk = addNode('CLOCK', cx - 260, cy, null, false);
+    var pc = addNode('PC8', cx, cy, null, false);
+    var mon2 = addNode('BYTE_MONITOR', cx + 260, cy, null, false);
+    addWire(clk.id, 0, pc.id, 1, sim.selectedWireColor, false);
+    addWire(pc.id, 0, mon2.id, 0, sim.selectedWireColor, false);
+    addAiMessage('4-bit Counter demo: clock drives PC, monitor shows count.', false);
+  } else if (name === 'gpu_mini') {
+    var clk2 = addNode('CLOCK', cx - 260, cy, null, false);
+    var shader = addNode('GPU_SHADER', cx - 40, cy - 40, null, false);
+    var scr = addNode('GPU_SCREEN', cx + 200, cy - 60, null, false);
+    addWire(clk2.id, 0, shader.id, 0, sim.selectedWireColor, false);
+    addWire(shader.id, 0, scr.id, 0, sim.selectedWireColor, false);
+    addWire(shader.id, 1, scr.id, 1, sim.selectedWireColor, false);
+    addWire(shader.id, 2, scr.id, 2, sim.selectedWireColor, false);
+    addWire(shader.id, 3, scr.id, 3, sim.selectedWireColor, false);
+    addAiMessage('Mini GPU demo: clock → shader → 8x8 RGB screen.', false);
+  }
+  renderDrawer();
+}
+
+function sendAiUserMessage() {
+  var inp = document.getElementById('aiUserInput');
+  if (!inp) return;
+  var text = inp.value.replace(/^\s+|\s+$/g, '');
+  if (!text) return;
+  inp.value = '';
+  ensureAiPanelOpen();
+  addAiMessage(text, true);
+  var low = text.toLowerCase();
+  var reply;
+  if (low.indexOf('cpu') !== -1) reply = 'CPUs fetch, decode, and execute instructions. Use a Clock, PC, ROM, and ALU to build one.';
+  else if (low.indexOf('gpu') !== -1) reply = 'A GPU shader writes pixels via X/Y/COL/WR to the 8x8 screen. Try the Mini GPU preset.';
+  else if (low.indexOf('ram') !== -1 || low.indexOf('memory') !== -1) reply = 'RAM stores data at addresses. Set ADDR and DATA, pulse WE with CLK=1 to write.';
+  else if (low.indexOf('alu') !== -1) reply = 'The 8-bit ALU supports ADD/SUB/AND/OR/XOR/MUL via the OP input (0-5).';
+  else if (low.indexOf('price') !== -1 || low.indexOf('cash') !== -1) reply = 'Build cost × 1.6 gives a healthy retail price. Use Price Audit to check.';
+  else if (low.indexOf('nand') !== -1 || low.indexOf('gate') !== -1) reply = 'NAND is universal — you can build NOT, AND, OR, XOR from it. Start with Level 1.';
+  else if (low.indexOf('help') !== -1) reply = 'Tap chips above, or ask about gates, ALU, RAM, CPU, GPU, or pricing.';
+  else reply = 'I can help with gates, ALU, RAM, CPU, GPU, pricing, and level solutions. Try the quick chips above.';
+  setTimeout(function () { addAiMessage(reply, false); }, 180);
+}
+
+function initSimulatorEngine() {
+  canvas = document.getElementById('simCanvas');
+  if (!canvas) { showToast('Canvas missing'); return; }
+  ctx = canvas.getContext('2d');
+  attachCanvasEvents();
+  try { loadFromStorage(); } catch (e) {}
+  resizeCanvas();
+  window.addEventListener('resize', function () { resizeCanvas(); }, false);
+  window.addEventListener('orientationchange', function () { setTimeout(resizeCanvas, 100); }, false);
+  updateHeaderStats();
+  updateTopMissionHUD();
+  renderPalette();
+  renderDrawer();
+  var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function (fn) { return setTimeout(function () { fn(new Date().getTime()); }, 33); };
+  raf(mainLoop);
+}
+</script>
+</body>
+</html>
